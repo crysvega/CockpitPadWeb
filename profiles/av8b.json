@@ -1,0 +1,218 @@
+{
+  "name": "AV-8B Harrier \u2014 UFC, ODU & V/STOL Controls",
+  "panel": "av8b",
+  "aircraft_ids": [
+    "AV8BNA"
+  ],
+  "outputs": [
+    {
+      "identifier": "UFC_SCRATCHPAD",
+      "type": "string",
+      "address": "0x7976",
+      "max_length": 12,
+      "field": "scratchpad"
+    }
+  ],
+  "inputs": {
+    "UFC_0": {
+      "dcs_id": "UFC_B0",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_1": {
+      "dcs_id": "UFC_B1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_2": {
+      "dcs_id": "UFC_B2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_3": {
+      "dcs_id": "UFC_B3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_4": {
+      "dcs_id": "UFC_B4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_5": {
+      "dcs_id": "UFC_B5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_6": {
+      "dcs_id": "UFC_B6",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_7": {
+      "dcs_id": "UFC_B7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_8": {
+      "dcs_id": "UFC_B8",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_9": {
+      "dcs_id": "UFC_B9",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ODU_1": {
+      "dcs_id": "ODU_OPT1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ODU_2": {
+      "dcs_id": "ODU_OPT2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ODU_3": {
+      "dcs_id": "ODU_OPT3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ODU_4": {
+      "dcs_id": "ODU_OPT4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ODU_5": {
+      "dcs_id": "ODU_OPT5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_CLR": {
+      "dcs_id": "UFC_CLEAR",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_ENT": {
+      "dcs_id": "UFC_ENTER",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_TMR": {
+      "dcs_id": "UFC_TMR",
+      "default_arg": "1"
+    },
+    "UFC_TOO": {
+      "dcs_id": "UFC_TOO",
+      "default_arg": "1"
+    },
+    "UFC_IFF": {
+      "dcs_id": "UFC_IFF",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_TCN": {
+      "dcs_id": "UFC_TCN",
+      "default_arg": "1"
+    },
+    "UFC_AWL": {
+      "dcs_id": "UFC_AWL",
+      "default_arg": "1"
+    },
+    "UFC_WPN": {
+      "dcs_id": "UFC_WPN",
+      "default_arg": "1"
+    },
+    "UFC_WOF": {
+      "dcs_id": "UFC_WOF",
+      "default_arg": "1"
+    },
+    "UFC_BCN": {
+      "dcs_id": "UFC_BCN",
+      "default_arg": "1"
+    },
+    "UFC_ALT": {
+      "dcs_id": "UFC_ALT",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_EMCON": {
+      "dcs_id": "UFC_EMCON",
+      "default_arg": "1"
+    },
+    "UFC_ONOFF": {
+      "dcs_id": "UFC_ONOFF",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "COMM1_INC": {
+      "dcs_id": "UFC_COM1_SEL",
+      "default_arg": "INC"
+    },
+    "COMM1_DEC": {
+      "dcs_id": "UFC_COM1_SEL",
+      "default_arg": "DEC"
+    },
+    "COMM2_INC": {
+      "dcs_id": "UFC_COM2_SEL",
+      "default_arg": "INC"
+    },
+    "COMM2_DEC": {
+      "dcs_id": "UFC_COM2_SEL",
+      "default_arg": "DEC"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "SMC_MASTER_ARM_SW",
+      "default_arg": "TOGGLE"
+    },
+    "MODE_AG": {
+      "dcs_id": "NAV_MODE_AG",
+      "default_arg": "1"
+    },
+    "MODE_VSTOL": {
+      "dcs_id": "NAV_MODE_VSTOL",
+      "default_arg": "1"
+    },
+    "MODE_NAV": {
+      "dcs_id": "NAV_MODE_NAV",
+      "default_arg": "1"
+    },
+    "H2O_MODE": {
+      "dcs_id": "H2O_MODE_SW",
+      "default_arg": "INC"
+    },
+    "FLAPS": {
+      "dcs_id": "FLAP_MODE_SW",
+      "default_arg": "INC"
+    },
+    "NOZZLE_SET": {
+      "dcs_id": "NOZZLE_LEVER",
+      "default_arg": "0"
+    },
+    "GEAR": {
+      "dcs_id": "GEAR_LEVER",
+      "default_arg": "TOGGLE"
+    }
+  }
+}

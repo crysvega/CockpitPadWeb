@@ -1,0 +1,179 @@
+{
+  "name": "Mirage 2000C \u2014 PCN, PCA, Radios & Autopilot",
+  "panel": "m2000c",
+  "aircraft_ids": [
+    "M-2000C"
+  ],
+  "outputs": [
+    {
+      "identifier": "PCN_DISP_L",
+      "type": "string",
+      "address": "0x72e8",
+      "max_length": 8,
+      "field": "left_disp"
+    },
+    {
+      "identifier": "PCN_DISP_R",
+      "type": "string",
+      "address": "0x72f2",
+      "max_length": 9,
+      "field": "right_disp"
+    }
+  ],
+  "inputs": {
+    "PCN_0": {
+      "dcs_id": "INS_BTN_0",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_1": {
+      "dcs_id": "INS_BTN_1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_2": {
+      "dcs_id": "INS_BTN_2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_3": {
+      "dcs_id": "INS_BTN_3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_4": {
+      "dcs_id": "INS_BTN_4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_5": {
+      "dcs_id": "INS_BTN_5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_6": {
+      "dcs_id": "INS_BTN_6",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_7": {
+      "dcs_id": "INS_BTN_7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_8": {
+      "dcs_id": "INS_BTN_8",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_9": {
+      "dcs_id": "INS_BTN_9",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_EFF": {
+      "dcs_id": "INS_CLR_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_INS": {
+      "dcs_id": "INS_ENTER_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_VAL": {
+      "dcs_id": "INS_VAL_BTN",
+      "default_arg": "1"
+    },
+    "PCN_MRQ": {
+      "dcs_id": "INS_MRQ_BTN",
+      "default_arg": "1"
+    },
+    "PCN_REC": {
+      "dcs_id": "INS_REC_BTN",
+      "default_arg": "1"
+    },
+    "PCN_BAD": {
+      "dcs_id": "INS_BAD_BTN",
+      "default_arg": "1"
+    },
+    "PCN_PREP": {
+      "dcs_id": "INS_PREP_SW",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_DEST": {
+      "dcs_id": "INS_DEST_SW",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "PCN_MODE": {
+      "dcs_id": "INS_PARAM_SEL",
+      "default_arg": "INC"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "MASTER_ARM_SW",
+      "default_arg": "TOGGLE"
+    },
+    "PCA_TOP": {
+      "dcs_id": "PCA_TOP_BTN",
+      "default_arg": "1"
+    },
+    "PCA_WPN": {
+      "dcs_id": "PCA_WPN_BTN",
+      "default_arg": "1"
+    },
+    "PCA_SEL_JETT": {
+      "dcs_id": "PCA_SELECTIVE_JETT",
+      "default_arg": "TOGGLE"
+    },
+    "VUHF_CH_INC": {
+      "dcs_id": "VUHF_CH_SEL",
+      "default_arg": "INC"
+    },
+    "VUHF_CH_DEC": {
+      "dcs_id": "VUHF_CH_SEL",
+      "default_arg": "DEC"
+    },
+    "UHF_CH_INC": {
+      "dcs_id": "UHF_CH_SEL",
+      "default_arg": "INC"
+    },
+    "UHF_CH_DEC": {
+      "dcs_id": "UHF_CH_SEL",
+      "default_arg": "DEC"
+    },
+    "AP_MASTER": {
+      "dcs_id": "AP_MASTER_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "AP_ALT": {
+      "dcs_id": "AP_ALT_BTN",
+      "default_arg": "1"
+    },
+    "AP_AFF": {
+      "dcs_id": "AP_AFF_BTN",
+      "default_arg": "1"
+    },
+    "AP_APP": {
+      "dcs_id": "AP_APP_BTN",
+      "default_arg": "1"
+    }
+  }
+}

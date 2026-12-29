@@ -1,0 +1,143 @@
+{
+  "name": "FC3 / Su-25T / Su-33 \u2014 Flaming Cliffs Universal Panel",
+  "panel": "fc3",
+  "aircraft_ids": [
+    "Su-25T",
+    "Su-33",
+    "F-15C",
+    "Su-27",
+    "J-11A",
+    "MiG-29A",
+    "MiG-29S",
+    "MiG-29G",
+    "A-10A",
+    "Su-25"
+  ],
+  "outputs": [],
+  "inputs": {
+    "MODE_NAV": {
+      "dcs_id": "FC3_MODE_NAV",
+      "default_arg": "1"
+    },
+    "MODE_BVR": {
+      "dcs_id": "FC3_MODE_BVR",
+      "default_arg": "1"
+    },
+    "MODE_VS": {
+      "dcs_id": "FC3_MODE_VS",
+      "default_arg": "1"
+    },
+    "MODE_BORE": {
+      "dcs_id": "FC3_MODE_BORE",
+      "default_arg": "1"
+    },
+    "MODE_HELMET": {
+      "dcs_id": "FC3_MODE_HELMET",
+      "default_arg": "1"
+    },
+    "MODE_FI0": {
+      "dcs_id": "FC3_MODE_FI0",
+      "default_arg": "1"
+    },
+    "MODE_AG": {
+      "dcs_id": "FC3_MODE_AG",
+      "default_arg": "1"
+    },
+    "CANNON": {
+      "dcs_id": "FC3_CANNON",
+      "default_arg": "TOGGLE"
+    },
+    "NEXT_WPN": {
+      "dcs_id": "FC3_NEXT_WPN",
+      "default_arg": "1"
+    },
+    "SALVO": {
+      "dcs_id": "FC3_SALVO",
+      "default_arg": "TOGGLE"
+    },
+    "RIPPLE": {
+      "dcs_id": "FC3_RIPPLE",
+      "default_arg": "INC"
+    },
+    "JETTISON": {
+      "dcs_id": "FC3_JETTISON",
+      "default_arg": "1"
+    },
+    "LASER": {
+      "dcs_id": "FC3_LASER",
+      "default_arg": "TOGGLE"
+    },
+    "CHAFF": {
+      "dcs_id": "FC3_CHAFF",
+      "default_arg": "1"
+    },
+    "FLARE": {
+      "dcs_id": "FC3_FLARE",
+      "default_arg": "1"
+    },
+    "ECM": {
+      "dcs_id": "FC3_ECM",
+      "default_arg": "TOGGLE"
+    },
+    "RADAR": {
+      "dcs_id": "FC3_RADAR",
+      "default_arg": "TOGGLE"
+    },
+    "EOS": {
+      "dcs_id": "FC3_EOS",
+      "default_arg": "TOGGLE"
+    },
+    "AP_ATT": {
+      "dcs_id": "FC3_AP_ATT",
+      "default_arg": "1"
+    },
+    "AP_ALT": {
+      "dcs_id": "FC3_AP_ALT",
+      "default_arg": "1"
+    },
+    "AP_BARO": {
+      "dcs_id": "FC3_AP_BARO",
+      "default_arg": "1"
+    },
+    "AP_ROUTE": {
+      "dcs_id": "FC3_AP_ROUTE",
+      "default_arg": "1"
+    },
+    "AP_OFF": {
+      "dcs_id": "FC3_AP_OFF",
+      "default_arg": "1"
+    },
+    "GEAR": {
+      "dcs_id": "FC3_GEAR",
+      "default_arg": "TOGGLE"
+    },
+    "HOOK": {
+      "dcs_id": "FC3_HOOK",
+      "default_arg": "TOGGLE"
+    },
+    "FLAPS": {
+      "dcs_id": "FC3_FLAPS",
+      "default_arg": "INC"
+    },
+    "AIRBRAKE": {
+      "dcs_id": "FC3_AIRBRAKE",
+      "default_arg": "TOGGLE"
+    },
+    "CHUTE": {
+      "dcs_id": "FC3_CHUTE",
+      "default_arg": "TOGGLE"
+    },
+    "NAV_LIGHTS": {
+      "dcs_id": "FC3_NAV_LIGHTS",
+      "default_arg": "TOGGLE"
+    },
+    "LDG_LIGHTS": {
+      "dcs_id": "FC3_LDG_LIGHTS",
+      "default_arg": "TOGGLE"
+    },
+    "ENG_START": {
+      "dcs_id": "FC3_ENG_START",
+      "default_arg": "TOGGLE"
+    }
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "name": "F/A-18C Hornet UFC",
+  "panel": "fa18c",
+  "aircraft_ids": [
+    "FA-18C_hornet"
+  ],
+  "outputs": [
+    {
+      "identifier": "UFC_SCRATCHPAD_STRING_1_DISPLAY",
+      "type": "string",
+      "address": "0x744e",
+      "field": "scratchpad_str1",
+      "max_length": 2
+    },
+    {
+      "identifier": "UFC_SCRATCHPAD_STRING_2_DISPLAY",
+      "type": "string",
+      "address": "0x7450",
+      "field": "scratchpad_str2",
+      "max_length": 2
+    },
+    {
+      "identifier": "UFC_SCRATCHPAD_NUMBER_DISPLAY",
+      "type": "string",
+      "address": "0x7446",
+      "field": "scratchpad_num",
+      "max_length": 8
+    },
+    {
+      "identifier": "UFC_OPTION_DISPLAY_1",
+      "type": "string",
+      "address": "0x7432",
+      "field": "opt1",
+      "max_length": 4
+    },
+    {
+      "identifier": "UFC_OPTION_DISPLAY_2",
+      "type": "string",
+      "address": "0x7436",
+      "field": "opt2",
+      "max_length": 4
+    },
+    {
+      "identifier": "UFC_OPTION_DISPLAY_3",
+      "type": "string",
+      "address": "0x743a",
+      "field": "opt3",
+      "max_length": 4
+    },
+    {
+      "identifier": "UFC_OPTION_DISPLAY_4",
+      "type": "string",
+      "address": "0x743e",
+      "field": "opt4",
+      "max_length": 4
+    },
+    {
+      "identifier": "UFC_OPTION_DISPLAY_5",
+      "type": "string",
+      "address": "0x7442",
+      "field": "opt5",
+      "max_length": 4
+    },
+    {
+      "identifier": "UFC_OPTION_CUEING_1",
+      "type": "string",
+      "address": "0x7428",
+      "field": "cue1",
+      "max_length": 1
+    },
+    {
+      "identifier": "UFC_OPTION_CUEING_2",
+      "type": "string",
+      "address": "0x742a",
+      "field": "cue2",
+      "max_length": 1
+    },
+    {
+      "identifier": "UFC_OPTION_CUEING_3",
+      "type": "string",
+      "address": "0x742c",
+      "field": "cue3",
+      "max_length": 1
+    },
+    {
+      "identifier": "UFC_OPTION_CUEING_4",
+      "type": "string",
+      "address": "0x742e",
+      "field": "cue4",
+      "max_length": 1
+    },
+    {
+      "identifier": "UFC_OPTION_CUEING_5",
+      "type": "string",
+      "address": "0x7430",
+      "field": "cue5",
+      "max_length": 1
+    },
+    {
+      "identifier": "UFC_COMM1_DISPLAY",
+      "type": "string",
+      "address": "0x7424",
+      "field": "comm1",
+      "max_length": 2
+    },
+    {
+      "identifier": "UFC_COMM2_DISPLAY",
+      "type": "string",
+      "address": "0x7426",
+      "field": "comm2",
+      "max_length": 2
+    },
+    {
+      "identifier": "FLAP_SW",
+      "type": "integer",
+      "address": "0x7484",
+      "field": "flaps",
+      "mask": "0x300",
+      "shift_by": 8,
+      "max_value": 2
+    },
+    {
+      "identifier": "MASTER_ARM_SW",
+      "type": "integer",
+      "address": "0x740c",
+      "field": "master_arm",
+      "mask": "0x2000",
+      "shift_by": 13,
+      "max_value": 1
+    },
+    {
+      "identifier": "GEAR_LEVER",
+      "type": "integer",
+      "address": "0x747e",
+      "field": "gear",
+      "mask": "0x1000",
+      "shift_by": 12,
+      "max_value": 1
+    },
+    {
+      "identifier": "HOOK_LEVER",
+      "type": "integer",
+      "address": "0x74a0",
+      "field": "hook",
+      "mask": "0x200",
+      "shift_by": 9,
+      "max_value": 1
+    },
+    {
+      "identifier": "UFC_ADF",
+      "type": "integer",
+      "address": "0x7416",
+      "field": "adf",
+      "mask": "0xc0",
+      "shift_by": 6,
+      "max_value": 2
+    },
+    {
+      "identifier": "MASTER_MODE_AA_LT",
+      "type": "integer",
+      "address": "0x740c",
+      "field": "master_mode_aa_lt",
+      "mask": "0x200",
+      "shift_by": 9,
+      "max_value": 1
+    },
+    {
+      "identifier": "MASTER_MODE_AG_LT",
+      "type": "integer",
+      "address": "0x740c",
+      "field": "master_mode_ag_lt",
+      "mask": "0x400",
+      "shift_by": 10,
+      "max_value": 1
+    },
+    {
+      "identifier": "MASTER_CAUTION_LT",
+      "type": "integer",
+      "address": "0x7408",
+      "field": "master_caution_lt",
+      "mask": "0x200",
+      "shift_by": 9,
+      "max_value": 1
+    },
+    {
+      "identifier": "FIRE_LEFT_LT",
+      "type": "integer",
+      "address": "0x7408",
+      "field": "fire_left_lt",
+      "mask": "0x40",
+      "shift_by": 6,
+      "max_value": 1
+    },
+    {
+      "identifier": "FIRE_RIGHT_LT",
+      "type": "integer",
+      "address": "0x740c",
+      "field": "fire_right_lt",
+      "mask": "0x10",
+      "shift_by": 4,
+      "max_value": 1
+    },
+    {
+      "identifier": "CLIP_FCS_HOT_LT",
+      "type": "integer",
+      "address": "0x74a4",
+      "field": "fcs_lt",
+      "mask": "0x400",
+      "shift_by": 10,
+      "max_value": 1
+    },
+    {
+      "identifier": "IFEI_BINGO_TEXTURE",
+      "type": "string",
+      "address": "0x74c6",
+      "field": "bingo_lt",
+      "max_length": 1
+    },
+    {
+      "identifier": "CANOPY_POS",
+      "type": "integer",
+      "address": "0x7552",
+      "field": "canopy_pos",
+      "mask": "0xffff",
+      "shift_by": 0,
+      "max_value": 65535
+    },
+    {
+      "identifier": "CANOPY_SW",
+      "type": "integer",
+      "address": "0x74ce",
+      "field": "canopy_sw",
+      "mask": "0x300",
+      "shift_by": 8,
+      "max_value": 2
+    },
+    {
+      "identifier": "FUEL_DUMP_SW",
+      "type": "integer",
+      "address": "0x74b4",
+      "field": "fuel_dump",
+      "mask": "0x100",
+      "shift_by": 8,
+      "max_value": 1
+    },
+    {
+      "identifier": "STROBE_SW",
+      "type": "integer",
+      "address": "0x74b0",
+      "field": "strobe",
+      "mask": "0x3000",
+      "shift_by": 12,
+      "max_value": 2
+    },
+    {
+      "identifier": "APU_CONTROL_SW",
+      "type": "integer",
+      "address": "0x74c2",
+      "field": "apu",
+      "mask": "0x100",
+      "shift_by": 8,
+      "max_value": 1
+    },
+    {
+      "identifier": "COCKKPIT_LIGHT_MODE_SW",
+      "type": "integer",
+      "address": "0x74c8",
+      "field": "light_mode",
+      "mask": "0x600",
+      "shift_by": 9,
+      "max_value": 2
+    },
+    {
+      "identifier": "LIGHTS_TEST_SW",
+      "type": "integer",
+      "address": "0x74c8",
+      "field": "lights_test",
+      "mask": "0x800",
+      "shift_by": 11,
+      "max_value": 1
+    },
+    {
+      "identifier": "FIRE_APU_LT",
+      "type": "integer",
+      "address": "0x740c",
+      "field": "apu_fire_lt",
+      "mask": "0x4",
+      "shift_by": 2,
+      "max_value": 1
+    },
+    {
+      "identifier": "LDG_TAXI_SW",
+      "type": "integer",
+      "address": "0x7480",
+      "field": "ldg_taxi",
+      "mask": "0x8000",
+      "shift_by": 15,
+      "max_value": 1
+    },
+    {
+      "identifier": "ECM_MODE_SW",
+      "type": "integer",
+      "address": "0x7488",
+      "field": "ecm_mode",
+      "mask": "0x700",
+      "shift_by": 8,
+      "max_value": 4
+    },
+    {
+      "identifier": "EMERGENCY_PARKING_BRAKE_ROTATE",
+      "type": "integer",
+      "address": "0x7484",
+      "field": "park_brake_rot",
+      "mask": "0x1800",
+      "shift_by": 11,
+      "max_value": 2
+    },
+    {
+      "identifier": "EMERGENCY_PARKING_BRAKE_PULL",
+      "type": "integer",
+      "address": "0x7484",
+      "field": "park_brake_pull",
+      "mask": "0x400",
+      "shift_by": 10,
+      "max_value": 1
+    }
+  ],
+  "inputs": {
+    "UFC_0": {
+      "dcs_id": "UFC_0",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_1": {
+      "dcs_id": "UFC_1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_2": {
+      "dcs_id": "UFC_2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_3": {
+      "dcs_id": "UFC_3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_4": {
+      "dcs_id": "UFC_4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_5": {
+      "dcs_id": "UFC_5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_6": {
+      "dcs_id": "UFC_6",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_7": {
+      "dcs_id": "UFC_7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_8": {
+      "dcs_id": "UFC_8",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_9": {
+      "dcs_id": "UFC_9",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_CLR": {
+      "dcs_id": "UFC_CLR",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_ENT": {
+      "dcs_id": "UFC_ENT",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_AP": {
+      "dcs_id": "UFC_AP",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_IFF": {
+      "dcs_id": "UFC_IFF",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_TCN": {
+      "dcs_id": "UFC_TCN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_ILS": {
+      "dcs_id": "UFC_ILS",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_DL": {
+      "dcs_id": "UFC_DL",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_BCN": {
+      "dcs_id": "UFC_BCN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_ONOFF": {
+      "dcs_id": "UFC_ONOFF",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_OS1": {
+      "dcs_id": "UFC_OS1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_OS2": {
+      "dcs_id": "UFC_OS2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_OS3": {
+      "dcs_id": "UFC_OS3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_OS4": {
+      "dcs_id": "UFC_OS4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_OS5": {
+      "dcs_id": "UFC_OS5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_COMM1_INC": {
+      "dcs_id": "UFC_COMM1_CHANNEL_SELECT",
+      "fixed_arg": "INC"
+    },
+    "UFC_COMM1_DEC": {
+      "dcs_id": "UFC_COMM1_CHANNEL_SELECT",
+      "fixed_arg": "DEC"
+    },
+    "UFC_COMM1_PULL": {
+      "dcs_id": "UFC_COMM1_PULL",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_COMM2_INC": {
+      "dcs_id": "UFC_COMM2_CHANNEL_SELECT",
+      "fixed_arg": "INC"
+    },
+    "UFC_COMM2_DEC": {
+      "dcs_id": "UFC_COMM2_CHANNEL_SELECT",
+      "fixed_arg": "DEC"
+    },
+    "UFC_COMM2_PULL": {
+      "dcs_id": "UFC_COMM2_PULL",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_ADF": {
+      "dcs_id": "UFC_ADF",
+      "default_arg": "1",
+      "value_map": {
+        "2": "0",
+        "OFF": "1",
+        "1": "2"
+      },
+      "cycle": [
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    "UFC_EMCON": {
+      "dcs_id": "UFC_EMCON",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_IP": {
+      "dcs_id": "UFC_IP",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "MASTER_ARM_SW",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "SAFE": "0",
+        "ARM": "1"
+      }
+    },
+    "MASTER_MODE_AA": {
+      "dcs_id": "MASTER_MODE_AA",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "MASTER_MODE_AG": {
+      "dcs_id": "MASTER_MODE_AG",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "GEAR": {
+      "dcs_id": "GEAR_LEVER",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "DOWN": "0",
+        "UP": "1"
+      }
+    },
+    "HOOK": {
+      "dcs_id": "HOOK_LEVER",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "DOWN": "0",
+        "UP": "1"
+      }
+    },
+    "FLAPS": {
+      "dcs_id": "FLAP_SW",
+      "default_arg": "1",
+      "value_map": {
+        "FULL": "0",
+        "HALF": "1",
+        "AUTO": "2"
+      },
+      "cycle": [
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    "MASTER_CAUTION_RESET": {
+      "dcs_id": "MASTER_CAUTION_RESET_SW",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "FCS_RESET": {
+      "dcs_id": "FCS_RESET_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "LDG_TAXI": {
+      "dcs_id": "LDG_TAXI_SW",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "OFF": "0",
+        "ON": "1"
+      }
+    },
+    "ECM_MODE": {
+      "dcs_id": "ECM_MODE_SW",
+      "default_arg": "INC",
+      "cycle": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "value_map": {
+        "OFF": "0",
+        "STBY": "1",
+        "BIT": "2",
+        "REC": "3",
+        "XMIT": "4"
+      }
+    }
+  }
+}

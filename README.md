@@ -1,0 +1,113 @@
+# CockpitPad Web
+
+**CockpitPad Web** is a free, open-source local touch cockpit server for **DCS World** powered by **DCS-BIOS**, FastAPI, and WebSockets. Open it directly in Safari or Chrome on an **iPad**, **iPhone**, or **HONOR Magic V3** over your local Wi-Fi — no tablet app installation required.
+
+## Features in v0.4.2
+
+- **11 DCS aircraft profiles** — 10 aircraft/module groups plus a Generic fallback, with live automatic aircraft detection.
+- **DCS-BIOS Live & Demo modes** — View and control a live DCS World cockpit through DCS-BIOS, or use the built-in Demo mode offline. The server automatically switches to Live when real DCS telemetry arrives.
+- **Adaptive Checklist ↔ Waypoint Moving Map** — Interactive checklists while parked, with live auto-advance, and a waypoint moving map with a return-to-base view while flying.
+- **Universal responsive layout** — Touch-friendly interface for tablets and phones of any size, in portrait or landscape, as well as desktop browsers.
+- **Native OpenKneeboard VR Kneeboard** — Open `/?vr=1` for native OpenKneeboard pages controlled with your HOTAS.
+
+## Architecture
+
+```
+DCS World (DCS-BIOS Lua)
+   │  UDP Multicast 239.255.50.10:5010 (binary export stream)
+   ▼
+CockpitPad Web Server (Python 3.12 + FastAPI + Uvicorn)
+   │  ◄── UDP Commands 127.0.0.1:7778 (CONTROL_ID VALUE\n)
+   │  ◄── WebSockets /ws (real-time multi-client state sync)
+   ▼
+Touch Web App (iPad / iPhone / HONOR Magic V3 / Desktop Browser)
+```
+
+## MVP Panels Included
+
+1. **F/A-18C Hornet UFC** — Live scratchpad, 5 option windows with selection cues (`:`), OS1–OS5 pushbuttons, numeric keypad, function keys (`A/P`, `IFF`, `TCN`, `ILS`, `D/L`, `BCN`, `ON/OFF`), COMM1/COMM2 channel selectors & pull, ADF, EMCON, and IP.
+2. **F-16C Viper ICP & DED** — Live 5×25 Data Entry Display (switchable phosphor green / amber), `COM1`, `COM2`, `IFF`, `LIST`, `A-A`, `A-G`, full numeric keypad with `RCL` / `ENTR`, 4-way DCS switch (`RTN/SEQ/UP/DN`), `INC/DEC` rocker, `DRIFT C/O`, `WARN RST`, and `WX`.
+3. **Dual Radio Stack (UHF / VHF)** — COMM 1 (UHF) and COMM 2 (VHF) with active & standby frequencies, `SWAP`, 20 named preset channels per band, `MODE` (`OFF / TR / TR+G`), `SQL`, Guard monitor (`243.000 / 121.500`), volume sliders, and TX/RX indicators.
+4. **Generic Switches & Annunciator Lights** — Guarded `MASTER ARM` & `FUEL DUMP`, `LANDING GEAR` with realistic `TRANSIT` → 3-green indicators, `ARRESTING HOOK`, 3-position `FLAPS`, `CANOPY`, `EXT LIGHTS`, `APU`, `NVG MODE`, 11-lamp Caution/Warning Matrix, `LAMP TEST`, and `MASTER CAUTION RESET`.
+
+## Built-in Interactive Demo Simulator
+
+CockpitPad Web starts in **LIVE** mode by default (v0.4.2) and switches from Demo to Live automatically when DCS telemetry arrives. Start with `--mode demo` to use the built-in demo simulator and test every button, display, radio, and switch on your tablet or phone even when DCS World is closed. Tap the **DEMO SIM / LIVE DCS-BIOS** pill in the top bar at any time to switch modes.
+
+## Quick Start (Windows)
+
+Double-click **`start_cockpitpad.bat`**, or run from PowerShell:
+
+```powershell
+# Run from the directory where you cloned CockpitPadWeb
+.venv\Scripts\python.exe run.py
+```
+
+Optional CLI flags:
+
+```powershell
+.venv\Scripts\python.exe run.py --host 0.0.0.0 --port 8080 --mode demo
+```
+
+### Connect from iPad, iPhone, or HONOR Magic V3
+
+1. Make sure your tablet/phone is on the same local Wi-Fi network as your PC.
+2. Open the **LAN URL** printed in the terminal (for example `http://<PC_LAN_IP>:8080`).
+3. *(Optional)* Use **Add to Home Screen** (iOS Safari / Android Chrome) for full-screen standalone cockpit mode.
+
+### Windows Firewall Note
+
+If your tablet cannot reach `http://<PC_LAN_IP>:8080`, allow inbound TCP port `8080` on your Private network profile in Windows Defender Firewall:
+
+```powershell
+New-NetFirewallRule -DisplayName "CockpitPad Web (TCP 8080)" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private
+```
+
+## DCS-BIOS Setup (For Live DCS World Telemetry)
+
+1. Install **DCS-BIOS** (Skunkworks / Flightpanels fork) into `%USERPROFILE%\Saved Games\DCS\Scripts\DCS-BIOS`.
+2. Ensure `%USERPROFILE%\Saved Games\DCS\Scripts\Export.lua` includes:
+   ```lua
+   dofile(lfs.writedir()..[[Scripts\DCS-BIOS\BIOS.lua]])
+   ```
+3. Launch a mission in DCS World and toggle CockpitPad Web to **LIVE DCS-BIOS** in the top bar.
+
+## Running Tests
+
+```powershell
+.venv\Scripts\python.exe -m pytest -v
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Aircraft Selector & Supported DCS Modules (v0.2.0)
+
+CockpitPad Web includes a top-bar **Aircraft Selector** (persisted in `localStorage`) with **Live DCS-BIOS Auto-Detection** (`_ACFT_NAME`, toggleable via the `AUTO` badge) and **11 selectable profiles** (10 dedicated DCS aircraft + Generic fallback):
+
+1. **F/A-18C Hornet** — UFC + Master Arm, A/A, A/G, Gear, Hook, Flaps & Alerts
+2. **F-16C Viper** — ICP + 5x25 DED + Master Arm, CAT I/III, CMDS, Gear & Lights
+3. **A-10C II Tank Killer** — UFC, AHCP (Master Arm/Gun/Laser/TGP/CICU/JTRS/IFFCC), CMSP, Gear/Flaps & Alerts
+4. **F-14B Tomcat** — ACM Panel, Variable Wing Sweep, TACAN, ARC-159/182 Radios, Gear & Hook
+5. **AH-64D Apache** — Phosphor EUFD, Alphanumeric Keyboard Unit (KU), Master Arm, WAS & Chaff/Flare
+6. **F-15E Strike Eagle** — 6-Line UFC + PB1-PB10, Master Arm, A/A/A-G/NAV, Comm 1/2, Gear/Flaps/Airbrake
+7. **AV-8B Harrier** — UFC + 5-Window ODU, Master Arm, H2O Water Injection, Flaps & Nozzle Angle Presets
+8. **Mirage 2000C** — PCN Dual LED Navigation, PCA Armament, V/UHF & UHF Radios & Autopilot
+9. **Ka-50 Black Shark III** — PVI-800 Navigation, Weapons/Laser/Cannon/Flare & Illuminated Blue Autopilot Channels
+10. **FC3 / Su-25T / Su-33** — Flaming Cliffs Master Modes (1-7), Weapons/CM, Autopilot, Gear/Hook/Flaps/Airbrake/Lights
+11. **Generic (Any DCS Module)** — Universal Cockpit Controls + Quick Comms + Caution/Warning Matrix (also used as graceful Live DCS-BIOS fallback for unrecognized modules)
+
+Every aircraft shares the **Radios** (with aircraft-adapted band labels) and **Switches & Lights** views, allowing multi-device setups (e.g., Aircraft Cockpit on iPad + Radios on iPhone).
+
+## VR Kneeboard Mode (OpenKneeboard)
+
+CockpitPad Web **v0.4.2** includes a dedicated **VR Kneeboard Mode** (`/?vr=1`) designed for **OpenKneeboard** and **micro-OLED VR headsets** (pure `#000000` background, optional `NVG` night theme, 3:4 `768×1024` layout, automatic Checklist ↔ Waypoint Map switching, Radios quick view, and HOTAS/keyboard shortcuts).
+
+- **#1 zero-window setup — OpenKneeboard Web Dashboard:** in **OpenKneeboard → Settings → Tabs → Add a Tab → Web Dashboard**, paste `http://127.0.0.1:8080/?vr=1` (preferred size `768×1024`, requested automatically). On OpenKneeboard v1.9+, CockpitPad exposes five native kneeboard pages (**Auto**, **Checklist**, **Moving Map (Route)**, **RTB / Way Home**, **Radios**), so **Next Page / Previous Page** on your HOTAS switches views directly.
+- **Fallback — Window Capture:** run `start_vr_kneeboard.bat` to open a chromeless `768×1024` window and capture it with OpenKneeboard Window Capture.
+- **Full setup guide:** see [`docs/VR_OPENKNEEBOARD.md`](docs/VR_OPENKNEEBOARD.md)
+
+## Support
+
+If you find CockpitPad Web useful, you can support development on [Buy Me a Coffee](https://buymeacoffee.com/CrysVega).

@@ -1,0 +1,11 @@
+{
+  "name": "CockpitPad Web",
+  "short_name": "CockpitPad",
+  "description": "Touch Cockpit Web App for DCS World via DCS-BIOS",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e12",
+  "theme_color": "#12161c",
+  "icons": []
+}

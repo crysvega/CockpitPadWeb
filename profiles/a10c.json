@@ -1,0 +1,200 @@
+{
+  "name": "A-10C II Tank Killer \u2014 UFC, AHCP & CMSP",
+  "panel": "a10c",
+  "aircraft_ids": [
+    "A-10C_2",
+    "A-10C"
+  ],
+  "outputs": [
+    {
+      "identifier": "CMSP1",
+      "type": "string",
+      "address": "0x1000",
+      "max_length": 19,
+      "field": "cmsp_line1"
+    },
+    {
+      "identifier": "CMSP2",
+      "type": "string",
+      "address": "0x1014",
+      "max_length": 19,
+      "field": "cmsp_line2"
+    }
+  ],
+  "inputs": {
+    "UFC_0": {
+      "dcs_id": "UFC_0",
+      "default_arg": "1"
+    },
+    "UFC_1": {
+      "dcs_id": "UFC_1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_2": {
+      "dcs_id": "UFC_2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_3": {
+      "dcs_id": "UFC_3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_4": {
+      "dcs_id": "UFC_4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_5": {
+      "dcs_id": "UFC_5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_6": {
+      "dcs_id": "UFC_6",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_7": {
+      "dcs_id": "UFC_7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_8": {
+      "dcs_id": "UFC_8",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_9": {
+      "dcs_id": "UFC_9",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_CLR": {
+      "dcs_id": "UFC_CLEAR",
+      "default_arg": "1"
+    },
+    "UFC_ENT": {
+      "dcs_id": "UFC_ENT",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_FUNC": {
+      "dcs_id": "UFC_FUNC",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_LTR": {
+      "dcs_id": "UFC_LTR",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_MK": {
+      "dcs_id": "UFC_MK",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_ALT": {
+      "dcs_id": "UFC_ALT_ALRT",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_SEL_UP": {
+      "dcs_id": "UFC_SEL",
+      "fixed_arg": "2"
+    },
+    "UFC_SEL_DN": {
+      "dcs_id": "UFC_SEL",
+      "fixed_arg": "0"
+    },
+    "UFC_DATA_UP": {
+      "dcs_id": "UFC_DATA",
+      "fixed_arg": "2"
+    },
+    "UFC_DATA_DN": {
+      "dcs_id": "UFC_DATA",
+      "fixed_arg": "0"
+    },
+    "UFC_STEER_UP": {
+      "dcs_id": "UFC_STEER",
+      "fixed_arg": "2"
+    },
+    "UFC_STEER_DN": {
+      "dcs_id": "UFC_STEER",
+      "fixed_arg": "0"
+    },
+    "UFC_MASTER_CAUTION": {
+      "dcs_id": "UFC_MASTER_CAUTION",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "AHCP_MASTER_ARM": {
+      "dcs_id": "AHCP_MASTER_ARM",
+      "default_arg": "INC"
+    },
+    "AHCP_GUNPAC": {
+      "dcs_id": "AHCP_GUNPAC",
+      "default_arg": "INC"
+    },
+    "AHCP_LASER_ARM": {
+      "dcs_id": "AHCP_LASER_ARM",
+      "default_arg": "INC"
+    },
+    "AHCP_TGP": {
+      "dcs_id": "AHCP_TGP",
+      "default_arg": "TOGGLE"
+    },
+    "AHCP_CICU": {
+      "dcs_id": "AHCP_CICU",
+      "default_arg": "TOGGLE"
+    },
+    "AHCP_JTRS": {
+      "dcs_id": "AHCP_JTRS",
+      "default_arg": "TOGGLE"
+    },
+    "AHCP_IFFCC": {
+      "dcs_id": "AHCP_IFFCC",
+      "default_arg": "INC"
+    },
+    "CMSP_MODE": {
+      "dcs_id": "CMSP_MODE",
+      "default_arg": "INC"
+    },
+    "CMSP_PROG_INC": {
+      "dcs_id": "CMSP_UPDN",
+      "fixed_arg": "2"
+    },
+    "CMSP_PROG_DEC": {
+      "dcs_id": "CMSP_UPDN",
+      "fixed_arg": "0"
+    },
+    "CMSP_DISPENSE": {
+      "dcs_id": "CMSP_DISP",
+      "default_arg": "1"
+    },
+    "GEAR": {
+      "dcs_id": "GEAR_LEVER",
+      "default_arg": "TOGGLE"
+    },
+    "FLAPS": {
+      "dcs_id": "FLAP_SW",
+      "default_arg": "INC"
+    }
+  }
+}

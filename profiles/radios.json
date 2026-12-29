@@ -1,0 +1,59 @@
+{
+  "name": "Dual Radio Stack (UHF / VHF)",
+  "panel": "radios",
+  "aircraft_ids": [
+    "FA-18C_hornet",
+    "F-16C_50"
+  ],
+  "outputs": [],
+  "inputs": {
+    "COMM1_SWAP": {
+      "dcs_id": "COMM1_SWAP",
+      "default_arg": "1"
+    },
+    "COMM1_PRESET_INC": {
+      "dcs_id": "UFC_COMM1_CHANNEL_SELECT",
+      "fixed_arg": "INC"
+    },
+    "COMM1_PRESET_DEC": {
+      "dcs_id": "UFC_COMM1_CHANNEL_SELECT",
+      "fixed_arg": "DEC"
+    },
+    "COMM1_MODE": {
+      "dcs_id": "UHF_FUNC_KNOB",
+      "default_arg": "INC"
+    },
+    "COMM1_SQL": {
+      "dcs_id": "UHF_SQUELCH_SW",
+      "default_arg": "TOGGLE"
+    },
+    "COMM1_VOL": {
+      "dcs_id": "UFC_COMM1_VOL",
+      "default_arg": "32768"
+    },
+    "COMM2_SWAP": {
+      "dcs_id": "COMM2_SWAP",
+      "default_arg": "1"
+    },
+    "COMM2_PRESET_INC": {
+      "dcs_id": "UFC_COMM2_CHANNEL_SELECT",
+      "fixed_arg": "INC"
+    },
+    "COMM2_PRESET_DEC": {
+      "dcs_id": "UFC_COMM2_CHANNEL_SELECT",
+      "fixed_arg": "DEC"
+    },
+    "COMM2_MODE": {
+      "dcs_id": "VHF_FUNC_KNOB",
+      "default_arg": "INC"
+    },
+    "COMM2_SQL": {
+      "dcs_id": "VHF_SQUELCH_SW",
+      "default_arg": "TOGGLE"
+    },
+    "COMM2_VOL": {
+      "dcs_id": "UFC_COMM2_VOL",
+      "default_arg": "32768"
+    }
+  }
+}

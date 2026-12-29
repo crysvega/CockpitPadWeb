@@ -1,0 +1,170 @@
+{
+  "name": "Ka-50 Black Shark III \u2014 PVI-800, Weapons & Autopilot",
+  "panel": "ka50",
+  "aircraft_ids": [
+    "Ka-50_3",
+    "Ka-50"
+  ],
+  "outputs": [
+    {
+      "identifier": "PVI_LINE1_TEXT",
+      "type": "string",
+      "address": "0x1924",
+      "max_length": 6,
+      "field": "top_disp"
+    },
+    {
+      "identifier": "PVI_LINE2_TEXT",
+      "type": "string",
+      "address": "0x192a",
+      "max_length": 6,
+      "field": "bot_disp"
+    }
+  ],
+  "inputs": {
+    "PVI_0": {
+      "dcs_id": "PVI_0_BTN",
+      "default_arg": "1"
+    },
+    "PVI_1": {
+      "dcs_id": "PVI_1_BTN",
+      "default_arg": "1"
+    },
+    "PVI_2": {
+      "dcs_id": "PVI_2_BTN",
+      "default_arg": "1"
+    },
+    "PVI_3": {
+      "dcs_id": "PVI_3_BTN",
+      "default_arg": "1"
+    },
+    "PVI_4": {
+      "dcs_id": "PVI_4_BTN",
+      "default_arg": "1"
+    },
+    "PVI_5": {
+      "dcs_id": "PVI_5_BTN",
+      "default_arg": "1"
+    },
+    "PVI_6": {
+      "dcs_id": "PVI_6_BTN",
+      "default_arg": "1"
+    },
+    "PVI_7": {
+      "dcs_id": "PVI_7_BTN",
+      "default_arg": "1"
+    },
+    "PVI_8": {
+      "dcs_id": "PVI_8_BTN",
+      "default_arg": "1"
+    },
+    "PVI_9": {
+      "dcs_id": "PVI_9_BTN",
+      "default_arg": "1"
+    },
+    "PVI_WPT": {
+      "dcs_id": "PVI_WAYPOINTS_BTN",
+      "default_arg": "1"
+    },
+    "PVI_FIXPNT": {
+      "dcs_id": "PVI_FIXPOINTS_BTN",
+      "default_arg": "1"
+    },
+    "PVI_AIRFLD": {
+      "dcs_id": "PVI_AIRFIELDS_BTN",
+      "default_arg": "1"
+    },
+    "PVI_TGT": {
+      "dcs_id": "PVI_TARGETS_BTN",
+      "default_arg": "1"
+    },
+    "PVI_SELF": {
+      "dcs_id": "PVI_SELF_COOR_BTN",
+      "default_arg": "1"
+    },
+    "PVI_DTA": {
+      "dcs_id": "PVI_DTA_DH_BTN",
+      "default_arg": "1"
+    },
+    "PVI_WIND": {
+      "dcs_id": "PVI_WIND_HDG_SPEED_BTN",
+      "default_arg": "1"
+    },
+    "PVI_THEAD": {
+      "dcs_id": "PVI_THDG_TIME_RANGE_BTN",
+      "default_arg": "1"
+    },
+    "PVI_ENTER": {
+      "dcs_id": "PVI_ENTER_BTN",
+      "default_arg": "1"
+    },
+    "PVI_RESET": {
+      "dcs_id": "PVI_RESET_BTN",
+      "default_arg": "1"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "WEAPONS_MASTER_ARM_SW",
+      "default_arg": "TOGGLE"
+    },
+    "LASER": {
+      "dcs_id": "WEAPONS_LASER_STANDBY_SW",
+      "default_arg": "TOGGLE"
+    },
+    "CANNON_AMMO": {
+      "dcs_id": "WEAPONS_CANNON_ROUND_SW",
+      "default_arg": "TOGGLE"
+    },
+    "CANNON_RATE": {
+      "dcs_id": "WEAPONS_CANNON_RATE_SW",
+      "default_arg": "TOGGLE"
+    },
+    "WPN_STATION": {
+      "dcs_id": "WEAPONS_STATION_SEL",
+      "default_arg": "INC"
+    },
+    "AUTO_TURN": {
+      "dcs_id": "WEAPONS_AUTOTURN_BTN",
+      "default_arg": "1"
+    },
+    "HMS": {
+      "dcs_id": "HMS_POWER_SW",
+      "default_arg": "TOGGLE"
+    },
+    "SHKVAL_RESET": {
+      "dcs_id": "WEAPONS_TARGET_RESET_BTN",
+      "default_arg": "1"
+    },
+    "FLARE_DISP": {
+      "dcs_id": "UV26_START_BTN",
+      "default_arg": "1"
+    },
+    "AP_BANK": {
+      "dcs_id": "AP_BANK_HOLD_BTN",
+      "default_arg": "1"
+    },
+    "AP_PITCH": {
+      "dcs_id": "AP_PITCH_HOLD_BTN",
+      "default_arg": "1"
+    },
+    "AP_HDG": {
+      "dcs_id": "AP_HDG_HOLD_BTN",
+      "default_arg": "1"
+    },
+    "AP_ALT": {
+      "dcs_id": "AP_ALT_HOLD_BTN",
+      "default_arg": "1"
+    },
+    "AP_FD": {
+      "dcs_id": "AP_FD_BTN",
+      "default_arg": "1"
+    },
+    "AP_HOVER": {
+      "dcs_id": "AP_HOVER_BTN",
+      "default_arg": "1"
+    },
+    "AP_ROUTE": {
+      "dcs_id": "AP_ROUTE_BTN",
+      "default_arg": "1"
+    }
+  }
+}

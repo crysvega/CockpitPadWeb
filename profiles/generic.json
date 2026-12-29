@@ -1,0 +1,118 @@
+{
+  "name": "Generic Cockpit Switches & Annunciators",
+  "panel": "generic",
+  "aircraft_ids": [
+    "FA-18C_hornet",
+    "F-16C_50"
+  ],
+  "outputs": [
+    {
+      "identifier": "MASTER_ARM_SW",
+      "type": "integer",
+      "address": "0x740c",
+      "mask": "0x2000",
+      "shift_by": 13,
+      "max_value": 1,
+      "field": "master_arm"
+    },
+    {
+      "identifier": "GEAR_LEVER",
+      "type": "integer",
+      "address": "0x747e",
+      "mask": "0x1000",
+      "shift_by": 12,
+      "max_value": 1,
+      "field": "landing_gear"
+    },
+    {
+      "identifier": "MASTER_CAUTION_LT",
+      "type": "integer",
+      "address": "0x7408",
+      "mask": "0x0200",
+      "shift_by": 9,
+      "max_value": 1,
+      "field": "master_caution"
+    }
+  ],
+  "inputs": {
+    "MASTER_ARM": {
+      "dcs_id": "MASTER_ARM_SW",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "SAFE": "0",
+        "ARM": "1"
+      }
+    },
+    "LANDING_GEAR": {
+      "dcs_id": "GEAR_LEVER",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "DOWN": "0",
+        "UP": "1"
+      }
+    },
+    "HOOK": {
+      "dcs_id": "HOOK_LEVER",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "DOWN": "0",
+        "UP": "1"
+      }
+    },
+    "FLAPS": {
+      "dcs_id": "FLAP_SW",
+      "default_arg": "1",
+      "value_map": {
+        "FULL": "0",
+        "HALF": "1",
+        "AUTO": "2"
+      },
+      "cycle": [
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    "CANOPY": {
+      "dcs_id": "CANOPY_SW",
+      "default_arg": "2",
+      "value_map": {
+        "CLOSE": "0",
+        "CLOSED": "0",
+        "HOLD": "1",
+        "OPEN": "2"
+      }
+    },
+    "FUEL_DUMP": {
+      "dcs_id": "FUEL_DUMP_SW",
+      "default_arg": "TOGGLE"
+    },
+    "EXT_LIGHTS": {
+      "dcs_id": "STROBE_SW",
+      "default_arg": "INC"
+    },
+    "APU": {
+      "dcs_id": "APU_CONTROL_SW",
+      "default_arg": "TOGGLE"
+    },
+    "NVG_MODE": {
+      "dcs_id": "COCKKPIT_LIGHT_MODE_SW",
+      "default_arg": "INC"
+    },
+    "LAMP_TEST": {
+      "dcs_id": "LIGHTS_TEST_SW",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "MASTER_CAUTION_RESET": {
+      "dcs_id": "MASTER_CAUTION_RESET_SW",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    }
+  }
+}

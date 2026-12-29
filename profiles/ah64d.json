@@ -1,0 +1,328 @@
+{
+  "name": "AH-64D Apache \u2014 EUFD, Keyboard Unit & Weapons",
+  "panel": "ah64d",
+  "aircraft_ids": [
+    "AH-64D_BLK_II"
+  ],
+  "outputs": [
+    {
+      "identifier": "PLT_KU_DISPLAY",
+      "type": "string",
+      "address": "0x808e",
+      "max_length": 22,
+      "field": "ku_scratchpad"
+    }
+  ],
+  "inputs": {
+    "KU_A": {
+      "dcs_id": "PLT_KU_A",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_B": {
+      "dcs_id": "PLT_KU_B",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_C": {
+      "dcs_id": "PLT_KU_C",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_D": {
+      "dcs_id": "PLT_KU_D",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_E": {
+      "dcs_id": "PLT_KU_E",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_F": {
+      "dcs_id": "PLT_KU_F",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_G": {
+      "dcs_id": "PLT_KU_G",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_H": {
+      "dcs_id": "PLT_KU_H",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_I": {
+      "dcs_id": "PLT_KU_I",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_J": {
+      "dcs_id": "PLT_KU_J",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_K": {
+      "dcs_id": "PLT_KU_K",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_L": {
+      "dcs_id": "PLT_KU_L",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_M": {
+      "dcs_id": "PLT_KU_M",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_N": {
+      "dcs_id": "PLT_KU_N",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_O": {
+      "dcs_id": "PLT_KU_O",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_P": {
+      "dcs_id": "PLT_KU_P",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_Q": {
+      "dcs_id": "PLT_KU_Q",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_R": {
+      "dcs_id": "PLT_KU_R",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_S": {
+      "dcs_id": "PLT_KU_S",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_T": {
+      "dcs_id": "PLT_KU_T",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_U": {
+      "dcs_id": "PLT_KU_U",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_V": {
+      "dcs_id": "PLT_KU_V",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_W": {
+      "dcs_id": "PLT_KU_W",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_X": {
+      "dcs_id": "PLT_KU_X",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_Y": {
+      "dcs_id": "PLT_KU_Y",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_Z": {
+      "dcs_id": "PLT_KU_Z",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_0": {
+      "dcs_id": "PLT_KU_0",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_1": {
+      "dcs_id": "PLT_KU_1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_2": {
+      "dcs_id": "PLT_KU_2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_3": {
+      "dcs_id": "PLT_KU_3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_4": {
+      "dcs_id": "PLT_KU_4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_5": {
+      "dcs_id": "PLT_KU_5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_6": {
+      "dcs_id": "PLT_KU_6",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_7": {
+      "dcs_id": "PLT_KU_7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_8": {
+      "dcs_id": "PLT_KU_8",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_9": {
+      "dcs_id": "PLT_KU_9",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_CLR": {
+      "dcs_id": "PLT_KU_CLR",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_ENTER": {
+      "dcs_id": "PLT_KU_ENTER",
+      "default_arg": "1"
+    },
+    "KU_BKS": {
+      "dcs_id": "PLT_KU_BKS",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_SPC": {
+      "dcs_id": "PLT_KU_SPC",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_DOT": {
+      "dcs_id": "PLT_KU_DOT",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_SLASH": {
+      "dcs_id": "PLT_KU_SLASH",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_PLUS": {
+      "dcs_id": "PLT_KU_PLUS",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_MINUS": {
+      "dcs_id": "PLT_KU_MINUS",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "KU_MUL": {
+      "dcs_id": "PLT_KU_MUL",
+      "default_arg": "1"
+    },
+    "KU_DIV": {
+      "dcs_id": "PLT_KU_DIV",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "PLT_MASTER_ARM_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "WAS_NONE": {
+      "dcs_id": "PLT_WAS_SEL",
+      "fixed_arg": "0"
+    },
+    "WAS_GUN": {
+      "dcs_id": "PLT_WAS_SEL",
+      "fixed_arg": "1"
+    },
+    "WAS_RKT": {
+      "dcs_id": "PLT_WAS_SEL",
+      "fixed_arg": "2"
+    },
+    "WAS_MSL": {
+      "dcs_id": "PLT_WAS_SEL",
+      "fixed_arg": "3"
+    },
+    "CHAFF_DISP": {
+      "dcs_id": "PLT_CMWS_CHAFF_BTN",
+      "default_arg": "1"
+    },
+    "FLARE_DISP": {
+      "dcs_id": "PLT_CMWS_FLARE_BTN",
+      "default_arg": "1"
+    },
+    "MASTER_WARN_RESET": {
+      "dcs_id": "PLT_MASTER_WARN_BTN",
+      "default_arg": "1"
+    },
+    "MASTER_CAUT_RESET": {
+      "dcs_id": "PLT_MASTER_CAUT_BTN",
+      "default_arg": "1"
+    }
+  }
+}

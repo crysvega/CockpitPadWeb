@@ -1,0 +1,107 @@
+{
+  "name": "F-14B Tomcat \u2014 ACM, Wing Sweep, TACAN & Radios",
+  "panel": "f14b",
+  "aircraft_ids": [
+    "F-14B",
+    "F-14A-135-GR",
+    "F-14A-135-GR-Early"
+  ],
+  "outputs": [
+    {
+      "identifier": "PLT_UHF_REMOTE_DISP",
+      "type": "string",
+      "address": "0x1472",
+      "max_length": 7,
+      "field": "uhf_freq"
+    },
+    {
+      "identifier": "PLT_VHF_REMOTE_DISP",
+      "type": "string",
+      "address": "0x1208",
+      "max_length": 7,
+      "field": "vhf_freq"
+    }
+  ],
+  "inputs": {
+    "MASTER_ARM": {
+      "dcs_id": "PLT_MASTER_ARM_SW",
+      "default_arg": "TOGGLE"
+    },
+    "ACM_GUARD": {
+      "dcs_id": "PLT_ACM_COVER",
+      "default_arg": "TOGGLE"
+    },
+    "SW_COOL": {
+      "dcs_id": "PLT_SW_COOL_SW",
+      "default_arg": "TOGGLE"
+    },
+    "MSL_PREP": {
+      "dcs_id": "PLT_MSL_PREP_SW",
+      "default_arg": "TOGGLE"
+    },
+    "GUN_RATE": {
+      "dcs_id": "PLT_GUN_RATE_SW",
+      "default_arg": "TOGGLE"
+    },
+    "WPN_SELECT": {
+      "dcs_id": "PLT_WEAPON_SELECTOR",
+      "default_arg": "INC"
+    },
+    "MASTER_CAUTION_RESET": {
+      "dcs_id": "PLT_MASTER_CAUTION",
+      "default_arg": "1"
+    },
+    "WING_SWEEP_MODE": {
+      "dcs_id": "PLT_WING_SWEEP_MODE",
+      "default_arg": "INC"
+    },
+    "WING_SWEEP_INC": {
+      "dcs_id": "PLT_WING_SWEEP_SW",
+      "fixed_arg": "2"
+    },
+    "WING_SWEEP_DEC": {
+      "dcs_id": "PLT_WING_SWEEP_SW",
+      "fixed_arg": "0"
+    },
+    "TACAN_CH_INC": {
+      "dcs_id": "PLT_TACAN_DIAL_ONES",
+      "default_arg": "INC"
+    },
+    "TACAN_CH_DEC": {
+      "dcs_id": "PLT_TACAN_DIAL_ONES",
+      "default_arg": "DEC"
+    },
+    "TACAN_BAND": {
+      "dcs_id": "PLT_TACAN_XY",
+      "default_arg": "TOGGLE"
+    },
+    "TACAN_MODE": {
+      "dcs_id": "PLT_TACAN_MODE",
+      "default_arg": "INC"
+    },
+    "UHF_PRESET_INC": {
+      "dcs_id": "PLT_UHF1_PRESETS",
+      "default_arg": "INC"
+    },
+    "UHF_PRESET_DEC": {
+      "dcs_id": "PLT_UHF1_PRESETS",
+      "default_arg": "DEC"
+    },
+    "VHF_PRESET_INC": {
+      "dcs_id": "PLT_VUHF_PRESETS",
+      "default_arg": "INC"
+    },
+    "VHF_PRESET_DEC": {
+      "dcs_id": "PLT_VUHF_PRESETS",
+      "default_arg": "DEC"
+    },
+    "GEAR": {
+      "dcs_id": "PLT_GEAR_LEVER",
+      "default_arg": "TOGGLE"
+    },
+    "HOOK": {
+      "dcs_id": "PLT_HOOK_LEVER",
+      "default_arg": "TOGGLE"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CockpitPad" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#12161c" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/styles.css?v=0.4.2" />
+  <title>CockpitPad Web — DCS Touch Cockpit</title>
+</head>
+<body>
+  <div id="dimmer-overlay" aria-hidden="true"></div>
+  <div id="vr-kneeboard-root" class="vr-kneeboard-root" aria-label="CockpitPad VR Kneeboard"></div>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot" id="ws-dot" title="WebSocket Status"></span>
+      <span class="brand-title">COCKPITPAD <span class="brand-sub">WEB</span></span>
+    </div>
+
+    <div class="aircraft-selector-wrap">
+      <select id="aircraft-select" class="aircraft-select" aria-label="Select DCS Aircraft">
+        <option value="fa18c">F/A-18C Hornet</option>
+        <option value="f16c">F-16C Viper</option>
+        <option value="a10c">A-10C II Tank Killer</option>
+        <option value="f14b">F-14B Tomcat</option>
+        <option value="ah64d">AH-64D Apache</option>
+        <option value="f15e">F-15E Strike Eagle</option>
+        <option value="av8b">AV-8B Harrier</option>
+        <option value="m2000c">Mirage 2000C</option>
+        <option value="ka50">Ka-50 Black Shark III</option>
+        <option value="fc3">FC3 / Su-25T / Su-33</option>
+        <option value="generic">Generic (Any DCS Module)</option>
+      </select>
+      <button id="auto-detect-badge" class="auto-badge active" title="Auto-detect aircraft from Live DCS-BIOS stream">AUTO</button>
+    </div>
+
+    <nav class="panel-tabs" role="tablist" aria-label="Cockpit Views">
+      <button class="tab-btn active" data-view="cockpit" role="tab" aria-selected="true">Cockpit</button>
+      <button class="tab-btn" data-view="radios" role="tab" aria-selected="false">Radios</button>
+      <button class="tab-btn" data-view="generic" role="tab" aria-selected="false">Switches</button>
+    </nav>
+
+    <div class="topbar-controls">
+      <button id="mode-toggle" class="mode-pill mode-demo" title="Toggle between Demo Simulator and Live DCS-BIOS">
+        <span class="mode-led"></span>
+        <span id="mode-label">DEMO SIM</span>
+      </button>
+
+      <label class="dimmer-control" title="Cockpit Brightness / Night Dimmer">
+        <span class="dimmer-icon">BRT</span>
+        <input id="dimmer-slider" type="range" min="35" max="100" value="100" />
+      </label>
+
+      <div class="scale-pill" id="ui-scale-group" role="group" aria-label="UI Density Scale" title="UI Scale: Compact / Auto / Large">
+        <button class="scale-btn" data-scale="compact" type="button">S</button>
+        <button class="scale-btn active" data-scale="auto" type="button">A</button>
+        <button class="scale-btn" data-scale="large" type="button">L</button>
+      </div>
+
+      <button id="sound-toggle" class="icon-btn active" title="Toggle Tactile Click Sound">SFX</button>
+      <button id="fullscreen-btn" class="icon-btn" title="Toggle Fullscreen">FULL</button>
+    </div>
+  </header>
+
+  <main id="panel-stage" class="panel-stage">
+    <section id="view-cockpit" class="cockpit-panel active">
+      <div class="cockpit-left-col">
+        <div class="cockpit-aircraft-slot" id="cockpit-aircraft-slot">
+          <div id="ac-fa18c" class="aircraft-view active"></div>
+      <div id="ac-f16c" class="aircraft-view"></div>
+      <div id="ac-a10c" class="aircraft-view"></div>
+      <div id="ac-f14b" class="aircraft-view"></div>
+      <div id="ac-ah64d" class="aircraft-view"></div>
+      <div id="ac-f15e" class="aircraft-view"></div>
+      <div id="ac-av8b" class="aircraft-view"></div>
+      <div id="ac-m2000c" class="aircraft-view"></div>
+      <div id="ac-ka50" class="aircraft-view"></div>
+      <div id="ac-fc3" class="aircraft-view"></div>
+          <div id="ac-generic" class="aircraft-view"></div>
+        </div>
+        <div id="cockpit-checklist-dock" class="cockpit-checklist-dock" aria-label="Landscape Checklist Dock"></div>
+      </div>
+      <div id="cockpit-mission-slot" class="cockpit-mission-slot"></div>
+    </section>
+    <section id="view-radios" class="cockpit-panel"><div id="panel-radios" class="radios-panel-root"></div></section>
+    <section id="view-generic" class="cockpit-panel"><div id="panel-switches" class="switches-panel-root"></div></section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status-ws">WS: CONNECTING...</span>
+    <span id="status-dcs">DCS-BIOS: STANDBY</span>
+    <span id="status-clients">CLIENTS: 1</span>
+  </footer>
+
+  <script type="module" src="/js/app.js?v=0.4.2"></script>
+</body>
+</html>

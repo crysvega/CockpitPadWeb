@@ -1,0 +1,196 @@
+{
+  "name": "F-15E Strike Eagle \u2014 UFC & Master Modes",
+  "panel": "f15e",
+  "aircraft_ids": [
+    "F-15ESE"
+  ],
+  "outputs": [
+    {
+      "identifier": "F_UFC_LINE1",
+      "type": "string",
+      "address": "0x9000",
+      "max_length": 20,
+      "field": "line1"
+    }
+  ],
+  "inputs": {
+    "UFC_0": {
+      "dcs_id": "F_UFC_KEY_0",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_1": {
+      "dcs_id": "F_UFC_KEY_1",
+      "default_arg": "1"
+    },
+    "UFC_2": {
+      "dcs_id": "F_UFC_KEY_2",
+      "default_arg": "1"
+    },
+    "UFC_3": {
+      "dcs_id": "F_UFC_KEY_3",
+      "default_arg": "1"
+    },
+    "UFC_4": {
+      "dcs_id": "F_UFC_KEY_4",
+      "default_arg": "1"
+    },
+    "UFC_5": {
+      "dcs_id": "F_UFC_KEY_5",
+      "default_arg": "1"
+    },
+    "UFC_6": {
+      "dcs_id": "F_UFC_KEY_6",
+      "default_arg": "1"
+    },
+    "UFC_7": {
+      "dcs_id": "F_UFC_KEY_7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_8": {
+      "dcs_id": "F_UFC_KEY_8",
+      "default_arg": "1"
+    },
+    "UFC_9": {
+      "dcs_id": "F_UFC_KEY_9",
+      "default_arg": "1"
+    },
+    "UFC_PB1": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_1",
+      "default_arg": "1"
+    },
+    "UFC_PB2": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_2",
+      "default_arg": "1"
+    },
+    "UFC_PB3": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_3",
+      "default_arg": "1"
+    },
+    "UFC_PB4": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_4",
+      "default_arg": "1"
+    },
+    "UFC_PB5": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_5",
+      "default_arg": "1"
+    },
+    "UFC_PB6": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_6",
+      "default_arg": "1"
+    },
+    "UFC_PB7": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_7",
+      "default_arg": "1"
+    },
+    "UFC_PB8": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_8",
+      "default_arg": "1"
+    },
+    "UFC_PB9": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_9",
+      "default_arg": "1"
+    },
+    "UFC_PB10": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_10",
+      "default_arg": "1"
+    },
+    "UFC_MENU": {
+      "dcs_id": "F_UFC_KEY_MENU",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_CLR": {
+      "dcs_id": "F_UFC_KEY_CLR",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_SHF": {
+      "dcs_id": "F_UFC_KEY_SHF",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_AP": {
+      "dcs_id": "F_UFC_KEY_AP",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_GREC": {
+      "dcs_id": "F_UFC_KEY_GREC",
+      "default_arg": "1"
+    },
+    "UFC_EMIS": {
+      "dcs_id": "F_UFC_KEY_EMIS",
+      "default_arg": "1"
+    },
+    "UFC_MARK": {
+      "dcs_id": "F_UFC_KEY_MARK",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "UFC_IP": {
+      "dcs_id": "F_UFC_KEY_IP",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "F_MASTER_ARM_SW",
+      "default_arg": "TOGGLE"
+    },
+    "MODE_AA": {
+      "dcs_id": "F_MASTER_MODE_AA",
+      "default_arg": "1"
+    },
+    "MODE_AG": {
+      "dcs_id": "F_MASTER_MODE_AG",
+      "default_arg": "1"
+    },
+    "MODE_NAV": {
+      "dcs_id": "F_MASTER_MODE_NAV",
+      "default_arg": "1"
+    },
+    "COMM1_INC": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_SEL",
+      "default_arg": "INC"
+    },
+    "COMM1_DEC": {
+      "dcs_id": "F_UFC_PRE_CHAN_L_SEL",
+      "default_arg": "DEC"
+    },
+    "COMM2_INC": {
+      "dcs_id": "F_UFC_PRE_CHAN_R_SEL",
+      "default_arg": "INC"
+    },
+    "COMM2_DEC": {
+      "dcs_id": "F_UFC_PRE_CHAN_R_SEL",
+      "default_arg": "DEC"
+    },
+    "GEAR": {
+      "dcs_id": "F_GEAR_LEVER",
+      "default_arg": "TOGGLE"
+    },
+    "FLAPS": {
+      "dcs_id": "F_FLAP_SW",
+      "default_arg": "TOGGLE"
+    },
+    "AIRBRAKE": {
+      "dcs_id": "F_SPEEDBRAKE_SW",
+      "default_arg": "TOGGLE"
+    },
+    "MASTER_CAUTION_RESET": {
+      "dcs_id": "F_MASTER_CAUTION_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    }
+  }
+}

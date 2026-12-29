@@ -1,0 +1,272 @@
+{
+  "name": "F-16C Viper ICP & DED",
+  "panel": "f16c",
+  "aircraft_ids": [
+    "F-16C_50"
+  ],
+  "outputs": [
+    {
+      "identifier": "DED_LINE_1",
+      "type": "string",
+      "address": "0x450a",
+      "field": "ded_line_1",
+      "max_length": 29
+    },
+    {
+      "identifier": "DED_LINE_2",
+      "type": "string",
+      "address": "0x4528",
+      "field": "ded_line_2",
+      "max_length": 29
+    },
+    {
+      "identifier": "DED_LINE_3",
+      "type": "string",
+      "address": "0x4546",
+      "field": "ded_line_3",
+      "max_length": 29
+    },
+    {
+      "identifier": "DED_LINE_4",
+      "type": "string",
+      "address": "0x4564",
+      "field": "ded_line_4",
+      "max_length": 29
+    },
+    {
+      "identifier": "DED_LINE_5",
+      "type": "string",
+      "address": "0x4582",
+      "field": "ded_line_5",
+      "max_length": 29
+    },
+    {
+      "identifier": "MASTER_ARM_SW",
+      "type": "integer",
+      "address": "0x4426",
+      "field": "master_arm",
+      "mask": "0xc000",
+      "shift_by": 14,
+      "max_value": 2
+    },
+    {
+      "identifier": "GEAR_HANDLE",
+      "type": "integer",
+      "address": "0x441c",
+      "field": "gear",
+      "mask": "0x8000",
+      "shift_by": 15,
+      "max_value": 1
+    },
+    {
+      "identifier": "STORES_CONFIG_SW",
+      "type": "integer",
+      "address": "0x4400",
+      "field": "cat_limiter",
+      "mask": "0x80",
+      "shift_by": 7,
+      "max_value": 1
+    },
+    {
+      "identifier": "LIGHT_MASTER_CAUTION",
+      "type": "integer",
+      "address": "0x447a",
+      "field": "master_caution_lt",
+      "mask": "0x1",
+      "shift_by": 0,
+      "max_value": 1
+    }
+  ],
+  "inputs": {
+    "ICP_COM1_BTN": {
+      "dcs_id": "ICP_COM1_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_COM2_BTN": {
+      "dcs_id": "ICP_COM2_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_IFF_BTN": {
+      "dcs_id": "ICP_IFF_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_LIST_BTN": {
+      "dcs_id": "ICP_LIST_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_AA_MODE_BTN": {
+      "dcs_id": "ICP_AA_MODE_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_AG_MODE_BTN": {
+      "dcs_id": "ICP_AG_MODE_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_0": {
+      "dcs_id": "ICP_BTN_0",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_1": {
+      "dcs_id": "ICP_BTN_1",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_2": {
+      "dcs_id": "ICP_BTN_2",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_3": {
+      "dcs_id": "ICP_BTN_3",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_4": {
+      "dcs_id": "ICP_BTN_4",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_5": {
+      "dcs_id": "ICP_BTN_5",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_6": {
+      "dcs_id": "ICP_BTN_6",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_7": {
+      "dcs_id": "ICP_BTN_7",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_8": {
+      "dcs_id": "ICP_BTN_8",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_BTN_9": {
+      "dcs_id": "ICP_BTN_9",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_RCL_BTN": {
+      "dcs_id": "ICP_RCL_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_ENTR_BTN": {
+      "dcs_id": "ICP_ENTR_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "ICP_DCS_RTN": {
+      "dcs_id": "ICP_DATA_RTN_SEQ_SW",
+      "fixed_arg": "0"
+    },
+    "ICP_DCS_SEQ": {
+      "dcs_id": "ICP_DATA_RTN_SEQ_SW",
+      "fixed_arg": "2"
+    },
+    "ICP_DCS_UP": {
+      "dcs_id": "ICP_DATA_UP_DN_SW",
+      "fixed_arg": "2"
+    },
+    "ICP_DCS_DN": {
+      "dcs_id": "ICP_DATA_UP_DN_SW",
+      "fixed_arg": "0"
+    },
+    "ICP_DED_INC": {
+      "dcs_id": "ICP_DED_SW",
+      "fixed_arg": "2"
+    },
+    "ICP_DED_DEC": {
+      "dcs_id": "ICP_DED_SW",
+      "fixed_arg": "0"
+    },
+    "ICP_DRIFT_CO": {
+      "dcs_id": "ICP_DRIFT_SW",
+      "default_arg": "TOGGLE"
+    },
+    "ICP_WARN_RESET": {
+      "dcs_id": "ICP_DRIFT_SW",
+      "fixed_arg": "0"
+    },
+    "ICP_WX_BTN": {
+      "dcs_id": "ICP_WX_BTN",
+      "default_arg": "1",
+      "momentary": true,
+      "release_arg": "0"
+    },
+    "MASTER_ARM": {
+      "dcs_id": "MASTER_ARM_SW",
+      "default_arg": "1",
+      "value_map": {
+        "SIM": "0",
+        "OFF": "1",
+        "ARM": "2"
+      },
+      "cycle": [
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    "CAT_LIMITER": {
+      "dcs_id": "STORES_CONFIG_SW",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "CAT I": "0",
+        "CAT III": "1"
+      }
+    },
+    "CMDS_MODE": {
+      "dcs_id": "CMDS_MODE_KNB",
+      "default_arg": "INC"
+    },
+    "CMDS_DISPENSE": {
+      "dcs_id": "CMDS_DISP_BTN",
+      "default_arg": "1"
+    },
+    "GEAR": {
+      "dcs_id": "GEAR_HANDLE",
+      "default_arg": "TOGGLE",
+      "toggle": true,
+      "value_map": {
+        "UP": "0",
+        "DOWN": "1"
+      }
+    },
+    "EXT_LIGHTS": {
+      "dcs_id": "EXT_LIGHT_MASTER_SW",
+      "default_arg": "TOGGLE"
+    }
+  }
+}
