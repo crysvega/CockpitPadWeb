@@ -771,7 +771,7 @@ body {
   color: var(--text-muted);
 }
 
-/* ---------- Responsive Breakpoints (iPad, iPhone, HONOR Magic V3) ---------- */
+/* ---------- Responsive Breakpoints (Tablets, Phones, and Foldables) ---------- */
 @media (max-width: 860px) {
   .ufc-grid,
   .icp-main-grid,

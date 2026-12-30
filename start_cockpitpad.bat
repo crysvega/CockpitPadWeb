@@ -32,5 +32,28 @@ if not exist ".venv\Scripts\python.exe" (
     ".venv\Scripts\python.exe" -m pip install --upgrade pip
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 )
+:: Allow console mode for debugging.
+for %%A in (%*) do (
+    if /I "%%~A"=="--no-tray" goto :CONSOLE
+)
+
+if not exist ".venv\Scripts\pythonw.exe" goto :CONSOLE
+
+:: Upgrade existing environments that do not yet include the tray dependencies.
+".venv\Scripts\python.exe" -c "import pystray, PIL" >nul 2>&1
+if errorlevel 1 (
+    echo [CockpitPad Web] Installing or updating required packages...
+    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+    if errorlevel 1 (
+        echo [CockpitPad Web] Could not install the required packages. Run install_cockpitpad.bat.
+        pause
+        exit /b 1
+    )
+)
+
+start "" ".venv\Scripts\pythonw.exe" run.py %*
+exit /b 0
+
+:CONSOLE
 ".venv\Scripts\python.exe" run.py %*
 pause

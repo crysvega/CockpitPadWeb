@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     Installs PyInstaller into .venv if needed (build-only dependency, not in
-    requirements.txt), then builds dist\CockpitPadWeb.exe from packaging\cockpitpad.spec.
+    requirements.txt), builds dist\CockpitPadWeb.exe from packaging\cockpitpad.spec,
+    and creates the standalone Windows release ZIP and SHA-256 checksums.
     Run from anywhere:  powershell -ExecutionPolicy Bypass -File packaging\build_windows_exe.ps1
 #>
 [CmdletBinding()]
@@ -41,3 +42,10 @@ if (-not (Test-Path $exe)) {
 }
 $size = [math]::Round((Get-Item $exe).Length / 1MB, 1)
 Write-Host "[build] Done: $exe ($size MB)" -ForegroundColor Green
+
+Write-Host "[build] Creating the Windows release package ..."
+& $VenvPython (Join-Path $Root "packaging\package_release.py")
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[build] Could not create the release package." -ForegroundColor Red
+    exit 1
+}

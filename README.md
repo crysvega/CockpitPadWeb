@@ -2,13 +2,14 @@
 
 **CockpitPad Web** is a free, open-source local touch cockpit server for **DCS World** powered by **DCS-BIOS**, FastAPI, and WebSockets. Open it directly in Safari or Chrome on any **iPad, Android tablet, foldable, or phone** over your local Wi-Fi — no tablet app installation required.
 
-## Features in v0.4.4
+## Features in v0.4.5
 
 - **11 DCS aircraft profiles** — 10 aircraft/module groups plus a Generic fallback, with live automatic aircraft detection.
 - **DCS-BIOS Live & Demo modes** — View and control a live DCS World cockpit through DCS-BIOS, or use the built-in Demo mode offline. The server automatically switches to Live when real DCS telemetry arrives.
 - **Adaptive Checklist ↔ Waypoint Moving Map** — Interactive checklists while parked, with live auto-advance, and a waypoint moving map with a return-to-base view while flying.
 - **Universal responsive layout** — Touch-friendly interface for tablets and phones of any size, in portrait or landscape, as well as desktop browsers.
 - **MyRig XR support** — High-contrast webcam mode (`?cam=1`) and transparent VR overlays (`?bg=transparent`).
+- **Windows System Tray** — Run in the background without a console window. View or copy the tablet URL, start or stop the server, view the log, or quit from the tray icon.
 - **Native OpenKneeboard VR Kneeboard** — Open `/?vr=1` for native OpenKneeboard pages controlled with your HOTAS.
 
 ## Architecture
@@ -39,7 +40,7 @@ CockpitPad Web starts in **LIVE** mode by default (v0.4.2) and switches from Dem
 
 ### Option 1: Standalone Windows Release (No Python Required)
 
-1. Download **`CockpitPadWeb-v0.4.4-Windows.zip`** from the [latest GitHub Release](https://github.com/crysvega/CockpitPadWeb/releases/latest).
+1. Download **`CockpitPadWeb-v0.4.5-Windows.zip`** from the [latest GitHub Release](https://github.com/crysvega/CockpitPadWeb/releases/latest).
 2. Extract the ZIP to a folder of your choice.
 3. Double-click **`CockpitPadWeb.exe`**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
 4. *(Recommended)* Double-click **`setup_dcs_and_firewall.bat`** to install the DCS export script, check DCS-BIOS, allow TCP port `8080` through Windows Firewall, and optionally create a Desktop shortcut.
@@ -70,12 +71,28 @@ Optional CLI flags:
 
 ```powershell
 .venv\Scripts\python.exe run.py --host 0.0.0.0 --port 8080 --mode demo
+.venv\Scripts\python.exe run.py --no-tray
 ```
+
+## Windows System Tray
+
+On Windows, **`CockpitPadWeb.exe`** and **`start_cockpitpad.bat`** run in the system tray (next to the clock) without keeping a console window open. You may need to click the upward arrow in the notification area to see the icon. A green icon means the server is running; a muted icon means it is stopped.
+
+Hover over the icon to see the current tablet URL. Right-click it to:
+
+- Copy the tablet URL by clicking the status line or **Copy Tablet URL**.
+- **Open in Browser** on this PC.
+- **Show Tablet URL...** to see the main URL, the VR Kneeboard URL, and the CAM mode URL. Left-clicking the tray icon also opens this window.
+- **Stop Server** or **Start Server** without closing the tray icon.
+- **View Log** to troubleshoot problems. For the standalone executable, the log is `data\cockpitpad.log` (or `%LOCALAPPDATA%\CockpitPadWeb\cockpitpad.log` if that folder is not writable). When running from source, it is `logs\cockpitpad.log`.
+- **Quit** to stop the server and close the tray icon.
+
+For debugging, run `.venv\Scripts\python.exe run.py --no-tray` or `start_cockpitpad.bat --no-tray` to keep the server in the console. On Linux, the server runs in the console by default. If you are upgrading an existing source installation, the launcher installs any missing tray dependencies automatically.
 
 ### Connect from iPad, iPhone
 
 1. Make sure your tablet/phone is on the same local Wi-Fi network as your PC.
-2. Open the **LAN URL** printed in the terminal (for example `http://<PC_LAN_IP>:8080`).
+2. Open the **LAN URL** shown by the system tray icon (**Show Tablet URL...**), or printed in the terminal when using `--no-tray` (for example `http://<PC_LAN_IP>:8080`).
 3. *(Optional)* Use **Add to Home Screen** (iOS Safari / Android Chrome) for full-screen standalone cockpit mode.
 
 ### Windows Firewall Note

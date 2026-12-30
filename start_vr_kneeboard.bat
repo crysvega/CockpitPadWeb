@@ -13,7 +13,7 @@ if errorlevel 1 (
     if exist "CockpitPadWeb.exe" (
         start "CockpitPad Web Server" /MIN "CockpitPadWeb.exe" --mode live
     ) else if exist ".venv\Scripts\pythonw.exe" (
-        start "" /B ".venv\Scripts\pythonw.exe" run.py --mode live
+        start "" ".venv\Scripts\pythonw.exe" run.py --mode live
     ) else if exist ".venv\Scripts\python.exe" (
         start "CockpitPad Web Server" /MIN ".venv\Scripts\python.exe" run.py --mode live
     ) else (

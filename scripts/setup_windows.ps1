@@ -280,6 +280,14 @@ if (-not $SkipShortcut) {
     } else {
         $shortcutTarget = Join-Path $Root "start_cockpitpad.bat"
     }
+    $usePythonW = $false
+    if (-not $Standalone) {
+        $pythonW = Join-Path $Root ".venv\Scripts\pythonw.exe"
+        if (Test-Path $pythonW) {
+            $shortcutTarget = $pythonW
+            $usePythonW = $true
+        }
+    }
     if (-not (Test-Path $shortcutTarget)) {
         Write-Info "Target $(Split-Path -Leaf $shortcutTarget) not found; skipping shortcut."
     } elseif (Ask-YesNo "Create a 'CockpitPad Web' shortcut on your Desktop?" $true) {
@@ -290,6 +298,13 @@ if (-not $SkipShortcut) {
             $sc = $shell.CreateShortcut($lnk)
             $sc.TargetPath = $shortcutTarget
             $sc.WorkingDirectory = $Root
+            if ($usePythonW) {
+                $sc.Arguments = '"' + (Join-Path $Root "run.py") + '"'
+            }
+            $shortcutIcon = Join-Path $Root "packaging\cockpitpad.ico"
+            if (Test-Path $shortcutIcon) {
+                $sc.IconLocation = "$shortcutIcon,0"
+            }
             $sc.Description = "CockpitPad Web - Touch cockpit server for DCS World"
             $sc.Save()
             Write-Ok "Shortcut created: $lnk"

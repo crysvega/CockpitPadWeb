@@ -169,7 +169,7 @@ def test_spec_bundles_assets_and_is_onefile():
     assert "CockpitPadExport.lua" in text
     assert 'name="CockpitPadWeb"' in text
     assert "a.binaries" in text and "a.datas" in text  # onefile layout
-    assert "console=True" in text
+    assert "console=False" in text
 
 
 def test_requirements_stay_lean():
@@ -189,14 +189,14 @@ def test_run_py_passes_app_object_without_reload():
     assert "freeze_support" in text
 
 
-def test_version_is_0_4_4():
+def test_version_is_0_4_5():
     from fastapi.testclient import TestClient
     from backend.app import create_app
 
     with TestClient(create_app(Settings(mode="demo", multicast_port=0, flight_export_port=0))) as c:
-        assert c.get("/api/status").json()["version"] == "0.4.4"
+        assert c.get("/api/status").json()["version"] == "0.4.5"
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "## Features in v0.4.4" in readme
+    assert "## Features in v0.4.5" in readme
     assert "Option 1: Standalone Windows Release (No Python Required)" in readme
     assert "Option 2: From Source" in readme
 

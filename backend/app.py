@@ -453,7 +453,7 @@ class CockpitPadHub:
         detected_raw = self.udp.active_aircraft
         return {
             "app": "CockpitPad Web",
-            "version": "0.4.4",
+            "version": "0.4.5",
             "mode": self.mode,
             "connected_clients": len(self.clients),
             "lan_urls": [f"http://{ip}:{self.settings.port}" for ip in lan_ips],
@@ -1229,7 +1229,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             await hub.stop()
 
-    app = FastAPI(title="CockpitPad Web", version="0.4.4", lifespan=lifespan)
+    app = FastAPI(title="CockpitPad Web", version="0.4.5", lifespan=lifespan)
     app.state.hub = hub
 
 

@@ -204,5 +204,5 @@ def test_myrig_documentation_is_linked_and_complete():
 
 
 def test_current_version(client):
-    assert client.get("/api/status").json()["version"] == "0.4.4"
-    assert "## Features in v0.4.4" in read("README.md")
+    assert client.get("/api/status").json()["version"] == "0.4.5"
+    assert "## Features in v0.4.5" in read("README.md")

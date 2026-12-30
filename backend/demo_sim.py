@@ -1,6 +1,6 @@
 """Built-in interactive cockpit simulator (Demo Mode) for all 4 MVP panels.
 
-Allows immediate testing on iPad, iPhone, HONOR Magic V3, and desktop browsers
+Allows immediate testing on tablets, phones, and desktop browsers
 without DCS World or DCS-BIOS running. Every button, keypad, selector, and
 switch produces realistic cockpit state transitions.
 """

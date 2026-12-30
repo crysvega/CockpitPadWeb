@@ -4,7 +4,7 @@
 Build from the repository root:
     .venv\Scripts\python.exe -m PyInstaller --noconfirm --clean packaging\cockpitpad.spec
 
-Output: dist\CockpitPadWeb.exe (one file, console window).
+Output: dist\CockpitPadWeb.exe (one file, system tray, no console window).
 """
 
 from pathlib import Path
@@ -17,6 +17,13 @@ hidden = []
 for package in ("uvicorn", "websockets", "starlette", "fastapi", "anyio", "pydantic", "backend"):
     hidden += collect_submodules(package)
 hidden += [
+    "pystray",
+    "pystray._win32",
+    "PIL",
+    "PIL.Image",
+    "PIL.ImageDraw",
+    "PIL.ImageTk",
+    "tkinter",
     "uvicorn.logging",
     "uvicorn.loops.auto",
     "uvicorn.loops.asyncio",
@@ -47,7 +54,7 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=["tkinter", "pytest", "PyInstaller"],
+    excludes=["pytest", "PyInstaller"],
     noarchive=False,
 )
 pyz = PYZ(a.pure)
@@ -65,7 +72,8 @@ exe = EXE(
     upx=False,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=True,
+    console=False,
+    icon=str(ROOT / "packaging" / "cockpitpad.ico"),
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
