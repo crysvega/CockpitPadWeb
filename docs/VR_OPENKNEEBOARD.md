@@ -1,6 +1,6 @@
 # CockpitPad Web — VR Kneeboard Mode (OpenKneeboard)
 
-CockpitPad Web **v0.4.3** includes a dedicated **VR Kneeboard Mode (`/?vr=1`)** designed for **OpenKneeboard** (OpenXR / SteamVR) and high-contrast **micro-OLED VR headsets** (such as the Pimax Dream Air SE, Bigscreen Beyond, or Quest / Varjo headsets).
+CockpitPad Web **v0.4.3** includes a dedicated **VR Kneeboard Mode (`/?vr=1`)** designed for **OpenKneeboard** (OpenXR / SteamVR) and high-contrast **micro-OLED VR headsets** (as well as standard OLED and LCD VR headsets).
 
 **Recommended setup: add `http://127.0.0.1:8080/?vr=1` as an OpenKneeboard _Web Dashboard_ tab.** No extra browser window is needed, and on OpenKneeboard v1.9+ the kneeboard's **Next Page / Previous Page** bindings switch between **Auto → Checklist → Moving Map (Route) → RTB / Way Home → Radios** without a mouse.
 
@@ -32,10 +32,10 @@ CockpitPad Web **v0.4.3** includes a dedicated **VR Kneeboard Mode (`/?vr=1`)** 
    ```
    CockpitPad asks OpenKneeboard for a preferred size of **`768×1024`** (3:4 portrait), so the tab is sized correctly automatically.
 5. In **OpenKneeboard → Settings → VR**:
-   - Enable **OpenXR** (for Pimax / native OpenXR DCS) and/or SteamVR as appropriate.
+   - Enable **OpenXR** (for native OpenXR DCS) and/or SteamVR as appropriate.
    - Enable **Gaze Zoom** for effortless reading of small frequencies and waypoint numbers when you glance down at your knee.
    - Set **Normal Opacity** to `85–95%` and **Zoomed Opacity** to `100%`.
-   - **Micro-OLED Tip (Pimax Dream Air SE)**: Because CockpitPad VR Kneeboard uses a true `#000000` black background, keeping opacity high gives razor-sharp floating text and map lines with zero milky gray box.
+   - **Micro-OLED Tip**: Because CockpitPad VR Kneeboard uses a true `#000000` black background, keeping opacity high gives razor-sharp floating text and map lines with zero milky gray box.
 
 ### Why Web Dashboard instead of Window Capture?
 
@@ -55,7 +55,7 @@ CockpitPad VR Kneeboard registers itself as a **Page-Based Web Application** (ex
 | 4 | **RTB / Way Home** — locks the destination to **Home** (index 0) and shows bold `RTB ACTIVE` guidance with bearing, distance and ETA home. **Previous Page** returns to the route waypoint |
 | 5 | **Radios** — live `COMM 1` & `COMM 2` frequencies and preset sheet |
 
-- Bind **Next Page** / **Previous Page** in **OpenKneeboard → Settings → Input** to buttons on your HOTAS (e.g. your MOZA throttle or stick). Pressing them switches the CockpitPad view directly.
+- Bind **Next Page** / **Previous Page** in **OpenKneeboard → Settings → Input** to buttons on your HOTAS (e.g. your throttle or stick). Pressing them switches the CockpitPad view directly.
 - If you tap the `AUTO` / `CL` / `MAP` / `RAD` header buttons, tap the `C1/C2` frequency block, or press `V`, CockpitPad asks OpenKneeboard to move to the matching page (`RequestPageChange`), so OpenKneeboard's page indicator stays in sync.
 - Inside OpenKneeboard the footer reads `PAGE X/5 · HOTAS: NEXT / PREV PAGE · AUTO-LIVE DCS`, and mouse-only hints such as `TAP FOR RTB` are hidden, because the in-game overlay does not receive mouse clicks (only a graphics tablet such as a Wacom sends clicks).
 - If your OpenKneeboard version does not support page-based content, the kneeboard still works normally: use the header buttons, pointer clicks, or the keyboard shortcuts below.

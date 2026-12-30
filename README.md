@@ -1,6 +1,6 @@
 # CockpitPad Web
 
-**CockpitPad Web** is a free, open-source local touch cockpit server for **DCS World** powered by **DCS-BIOS**, FastAPI, and WebSockets. Open it directly in Safari or Chrome on an **iPad**, **iPhone**, or **HONOR Magic V3** over your local Wi-Fi — no tablet app installation required.
+**CockpitPad Web** is a free, open-source local touch cockpit server for **DCS World** powered by **DCS-BIOS**, FastAPI, and WebSockets. Open it directly in Safari or Chrome on any **iPad, Android tablet, foldable, or phone** over your local Wi-Fi — no tablet app installation required.
 
 ## Features in v0.4.4
 
@@ -21,7 +21,7 @@ CockpitPad Web Server (Python 3.12 + FastAPI + Uvicorn)
    │  ◄── UDP Commands 127.0.0.1:7778 (CONTROL_ID VALUE\n)
    │  ◄── WebSockets /ws (real-time multi-client state sync)
    ▼
-Touch Web App (iPad / iPhone / HONOR Magic V3 / Desktop Browser)
+Touch Web App (iPad / Android Tablet / Phone / Desktop Browser)
 ```
 
 ## MVP Panels Included
@@ -72,7 +72,7 @@ Optional CLI flags:
 .venv\Scripts\python.exe run.py --host 0.0.0.0 --port 8080 --mode demo
 ```
 
-### Connect from iPad, iPhone, or HONOR Magic V3
+### Connect from a Tablet or Phone
 
 1. Make sure your tablet/phone is on the same local Wi-Fi network as your PC.
 2. Open the **LAN URL** printed in the terminal (for example `http://<PC_LAN_IP>:8080`).
