@@ -362,6 +362,19 @@ export function createMissionPanel(container, sendFlightAction, checklistDock = 
     return `${ac}:${stage}:${idx}`;
   }
 
+  // One support link follows the visible checklist or Flying/Map stage bar.
+  const coffeeTemplate = document.getElementById("coffee-link-template");
+  const coffeeLink = coffeeTemplate ? coffeeTemplate.content.firstElementChild.cloneNode(true) : null;
+
+  function placeCoffeeLink(dualLandscape) {
+    if (!coffeeLink) return;
+    // Landscape displays both bars; prefer the Flying/Map quick-reference bar.
+    const target = dualLandscape || elMapSection.classList.contains("active") ? elQrTabs : elStageTabs;
+    if (coffeeLink.parentElement !== target) {
+      target.appendChild(coffeeLink);
+    }
+  }
+
   function updateLayoutVisibility() {
     container.querySelectorAll(".mission-seg-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.ov === layoutOverride);
@@ -378,6 +391,7 @@ export function createMissionPanel(container, sendFlightAction, checklistDock = 
       }
       elClSection.classList.add("active");
       elMapSection.classList.add("active");
+      placeCoffeeLink(true);
       return;
     }
 
@@ -391,6 +405,7 @@ export function createMissionPanel(container, sendFlightAction, checklistDock = 
 
     elClSection.classList.toggle("active", !showMap);
     elMapSection.classList.toggle("active", showMap);
+    placeCoffeeLink(false);
   }
 
   if (landscapeMQ.addEventListener) {

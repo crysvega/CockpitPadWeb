@@ -144,7 +144,7 @@ def test_demo_flight_simulator_and_api_ws() -> None:
     app = create_app(Settings(mode="demo", flight_export_port=0))
     with TestClient(app) as client:
         st = client.get("/api/status").json()
-        assert st["version"] == "0.4.2"
+        assert st["version"] == "0.4.3"
         assert "flight_export" in st
 
         r_fly = client.post("/api/flight/demo-phase", json={"phase": "flying"})
@@ -181,7 +181,7 @@ def test_vr_kneeboard_route_and_assets() -> None:
         r_vr = client.get("/?vr=1")
         assert r_vr.status_code == 200
         assert "vr-kneeboard-root" in r_vr.text
-        assert "?v=0.4.2" in r_vr.text
+        assert "?v=0.4.3" in r_vr.text
 
         r_js = client.get("/js/panels/vr_kneeboard.js")
         assert r_js.status_code == 200
@@ -202,7 +202,7 @@ def test_vr_kneeboard_route_and_assets() -> None:
 
         r_st = client.get("/api/status")
         assert r_st.status_code == 200
-        assert r_st.json()["version"] == "0.4.2"
+        assert r_st.json()["version"] == "0.4.3"
 
 
 def test_default_mode_is_live() -> None:

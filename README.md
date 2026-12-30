@@ -2,12 +2,13 @@
 
 **CockpitPad Web** is a free, open-source local touch cockpit server for **DCS World** powered by **DCS-BIOS**, FastAPI, and WebSockets. Open it directly in Safari or Chrome on an **iPad**, **iPhone**, or **HONOR Magic V3** over your local Wi-Fi — no tablet app installation required.
 
-## Features in v0.4.2
+## Features in v0.4.3
 
 - **11 DCS aircraft profiles** — 10 aircraft/module groups plus a Generic fallback, with live automatic aircraft detection.
 - **DCS-BIOS Live & Demo modes** — View and control a live DCS World cockpit through DCS-BIOS, or use the built-in Demo mode offline. The server automatically switches to Live when real DCS telemetry arrives.
 - **Adaptive Checklist ↔ Waypoint Moving Map** — Interactive checklists while parked, with live auto-advance, and a waypoint moving map with a return-to-base view while flying.
 - **Universal responsive layout** — Touch-friendly interface for tablets and phones of any size, in portrait or landscape, as well as desktop browsers.
+- **MyRig XR support** — High-contrast webcam mode (`?cam=1`) and transparent VR overlays (`?bg=transparent`).
 - **Native OpenKneeboard VR Kneeboard** — Open `/?vr=1` for native OpenKneeboard pages controlled with your HOTAS.
 
 ## Architecture
@@ -102,11 +103,12 @@ Every aircraft shares the **Radios** (with aircraft-adapted band labels) and **S
 
 ## VR Kneeboard Mode (OpenKneeboard)
 
-CockpitPad Web **v0.4.2** includes a dedicated **VR Kneeboard Mode** (`/?vr=1`) designed for **OpenKneeboard** and **micro-OLED VR headsets** (pure `#000000` background, optional `NVG` night theme, 3:4 `768×1024` layout, automatic Checklist ↔ Waypoint Map switching, Radios quick view, and HOTAS/keyboard shortcuts).
+CockpitPad Web **v0.4.3** includes a dedicated **VR Kneeboard Mode** (`/?vr=1`) designed for **OpenKneeboard** and **micro-OLED VR headsets** (pure `#000000` background, optional `NVG` night theme, 3:4 `768×1024` layout, automatic Checklist ↔ Waypoint Map switching, Radios quick view, and HOTAS/keyboard shortcuts).
 
 - **#1 zero-window setup — OpenKneeboard Web Dashboard:** in **OpenKneeboard → Settings → Tabs → Add a Tab → Web Dashboard**, paste `http://127.0.0.1:8080/?vr=1` (preferred size `768×1024`, requested automatically). On OpenKneeboard v1.9+, CockpitPad exposes five native kneeboard pages (**Auto**, **Checklist**, **Moving Map (Route)**, **RTB / Way Home**, **Radios**), so **Next Page / Previous Page** on your HOTAS switches views directly.
 - **Fallback — Window Capture:** run `start_vr_kneeboard.bat` to open a chromeless `768×1024` window and capture it with OpenKneeboard Window Capture.
 - **Full setup guide:** see [`docs/VR_OPENKNEEBOARD.md`](docs/VR_OPENKNEEBOARD.md)
+- **MyRig XR setup guide:** see [`docs/VR_MYRIG_XR.md`](docs/VR_MYRIG_XR.md) for physical tablet webcam passthrough and direct transparent overlays.
 
 ## Support
 

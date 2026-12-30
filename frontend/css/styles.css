@@ -3788,3 +3788,645 @@ body.vr-mode[data-vr-theme="nvg"] .vr-mode-badge.is-waiting {
   font-weight: 800;
   letter-spacing: 0.06em;
 }
+
+/* ==========================================================================
+   v0.4.3: Single-line topbar
+   ========================================================================== */
+html body .topbar {
+  display: flex;
+  flex: 0 0 36px;
+  flex-wrap: nowrap;
+  align-items: center;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  gap: 6px;
+  padding: 2px 10px;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+html body .topbar::-webkit-scrollbar { display: none; }
+html body .topbar > * { min-width: 0; }
+html body .topbar .topbar-brand {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  gap: 5px;
+}
+html body .topbar .aircraft-selector-wrap {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 4px;
+}
+html body .topbar .panel-tabs,
+html body .topbar .topbar-controls {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+html body .topbar button,
+html body .topbar select {
+  height: 27px;
+  min-height: 0;
+  max-height: 27px;
+  line-height: 1;
+  white-space: nowrap;
+}
+html body .topbar button {
+  flex-shrink: 0;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+html body .topbar .aircraft-select {
+  width: 146px;
+  max-width: 146px;
+  min-width: 48px;
+  padding: 2px 5px;
+  font-size: 0.74rem;
+  text-overflow: ellipsis;
+}
+html body .topbar .dimmer-control {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 27px;
+  padding: 2px 5px;
+  gap: 3px;
+  white-space: nowrap;
+}
+html body .topbar .dimmer-control input[type="range"] {
+  width: 42px;
+  min-width: 0;
+  margin: 0;
+}
+html body .topbar .scale-pill { flex: 0 0 auto; height: 27px; align-items: stretch; }
+html body .topbar .scale-btn { height: 100%; max-height: none; }
+html body .topbar #cam-toggle { min-width: 30px; letter-spacing: 0.02em; }
+html body .topbar #cam-toggle.active {
+  background: #123d24;
+  color: #ffffff;
+  border-color: #7dff9b;
+}
+
+@media (max-width: 1180px) {
+  html body .topbar { gap: 4px; padding-left: 6px; padding-right: 6px; }
+  html body .topbar .brand-sub { display: none; }
+  html body .topbar .panel-tabs,
+  html body .topbar .topbar-controls { gap: 3px; }
+  html body .topbar .aircraft-select { width: 116px; max-width: 116px; }
+  html body .topbar button:not(.scale-btn) {
+    padding-left: 5px;
+    padding-right: 5px;
+    letter-spacing: 0;
+  }
+  html body .topbar .scale-btn { padding-left: 4px; padding-right: 4px; }
+  html body .topbar .dimmer-control input[type="range"] { width: 32px; }
+}
+
+@media (max-width: 739px) {
+  /* Keep phone controls readable and reachable on one horizontally scrollable line. */
+  html body .topbar {
+    justify-content: flex-start;
+    gap: 4px;
+    padding-left: 5px;
+    padding-right: 5px;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+  }
+  html body .topbar .topbar-brand { flex: 0 0 6px; width: 6px; font-size: 0; gap: 0; overflow: hidden; }
+  html body .topbar .brand-title { display: none; }
+  html body .topbar .brand-dot { width: 6px; height: 6px; }
+  html body .topbar .aircraft-selector-wrap {
+    flex: 0 0 auto;
+    gap: 2px;
+    order: 4;
+  }
+  html body .topbar .aircraft-select {
+    width: 100px;
+    min-width: 100px;
+    padding: 1px 4px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  html body .topbar .panel-tabs,
+  html body .topbar .topbar-controls { gap: 2px; }
+  html body .topbar .panel-tabs { order: 1; }
+  html body .topbar .topbar-controls { display: contents; }
+  html body .topbar #mode-toggle { order: 2; }
+  html body .topbar .scale-pill { order: 3; }
+  html body .topbar #cam-toggle { order: 3; }
+  html body .topbar .dimmer-control,
+  html body .topbar #sound-toggle,
+  html body .topbar #fullscreen-btn { order: 5; }
+  html body .topbar button:not(.scale-btn) {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  html body .topbar .mode-pill { gap: 3px; }
+  html body .topbar .mode-led { width: 5px; height: 5px; }
+  html body .topbar .dimmer-control { order: 5; padding: 1px 3px; gap: 2px; }
+  html body .topbar .dimmer-control input[type="range"] { width: 32px; }
+  html body .topbar .scale-btn {
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  html body .topbar #fullscreen-btn { order: 5; margin-right: 3px; }
+}
+
+/* ==========================================================================
+   v0.4.3: CAM high-contrast mode for webcam passthrough
+   ========================================================================== */
+html[data-cam="1"],
+html[data-cam="1"] body {
+
+  --bg-deep: #000000;
+  --bg-panel: #000000;
+  --bg-bezel: #080808;
+  --bg-recess: #000000;
+  --border-metal: #aeb8c4;
+  --border-light: #d5dce4;
+  --text-main: #ffffff;
+  --text-muted: #f2f2f2;
+  --phosphor-green: #66ff66;
+  --phosphor-green-soft: #7dff9b;
+  --phosphor-amber: #ffd166;
+  --warn-red: #ff8a80;
+  --caution-amber: #ffd166;
+  --safe-green: #66ff66;
+  --accent-blue: #8be0ff;
+  --btn-top: #080808;
+  --btn-bottom: #000000;
+  --btn-active: #003d20;
+}
+
+html[data-cam="1"] body.vr-mode {
+  --vr-bg: #000000;
+  --vr-surface: #000000;
+  --vr-surface-2: #080808;
+  --vr-border: #aeb8c4;
+  --vr-border-hi: #8be0ff;
+  --vr-text: #ffffff;
+  --vr-text-dim: #f2f2f2;
+  --vr-accent: #8be0ff;
+  --vr-green: #66ff66;
+  --vr-green-dim: #075c2d;
+  --vr-amber: #ffd166;
+}
+
+html[data-cam="1"] body.vr-mode[data-vr-theme="nvg"] {
+  --vr-border: #55d982;
+  --vr-border-hi: #7dffa8;
+  --vr-text: #a5ffc4;
+  --vr-text-dim: #7dffa8;
+  --vr-accent: #7dffa8;
+  --vr-green: #66ff66;
+  --vr-amber: #b5ff80;
+}
+
+:where(html[data-cam="1"]) body {
+  font-weight: 600;
+  -webkit-font-smoothing: auto;
+}
+
+html[data-cam="1"], html[data-cam="1"] body { background: var(--bg-deep); color: var(--text-main); }
+html[data-cam="1"] #dimmer-overlay { background: #000; }
+html[data-cam="1"] .topbar { background: linear-gradient(180deg, #000000 0%, #000000 100%); border-bottom: 1px solid var(--border-metal); }
+html[data-cam="1"] .topbar-brand { font-weight: 800; }
+html[data-cam="1"] .brand-sub { color: var(--phosphor-green-soft); font-weight: 700; }
+html[data-cam="1"] .brand-dot { background: var(--caution-amber); }
+html[data-cam="1"] .brand-dot.connected { background: var(--safe-green); }
+html[data-cam="1"] .brand-dot.disconnected { background: var(--warn-red); }
+html[data-cam="1"] .tab-btn { background: var(--bg-bezel); color: var(--text-muted); border: 1px solid var(--border-metal); font-weight: 800; }
+html[data-cam="1"] .tab-btn.active { background: linear-gradient(180deg, #000000 0%, #000000 100%); color: #ffffff; border-color: var(--phosphor-green-soft); }
+html[data-cam="1"] .mode-pill { border: 1px solid var(--border-light); font-weight: 800; color: #ffffff; background: #000000; }
+html[data-cam="1"] .mode-pill.mode-demo { border-color: var(--caution-amber); color: #ffda8f; }
+html[data-cam="1"] .mode-pill.mode-demo .mode-led { background: var(--caution-amber); }
+html[data-cam="1"] .mode-pill.mode-live { border-color: var(--phosphor-green-soft); color: #b7ffca; }
+html[data-cam="1"] .mode-pill.mode-live .mode-led { background: var(--phosphor-green); }
+html[data-cam="1"] .dimmer-control { font-weight: 800; color: var(--text-muted); background: var(--bg-panel); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .icon-btn { background: var(--bg-bezel); color: var(--text-muted); border: 1px solid var(--border-metal); font-weight: 800; }
+html[data-cam="1"] .icon-btn.active { color: var(--phosphor-green-soft); border-color: var(--phosphor-green-soft); }
+html[data-cam="1"] .bezel-frame { background: linear-gradient(160deg, #000000 0%, #000000 100%); border: 2px solid var(--border-metal); }
+html[data-cam="1"] .panel-header { border-bottom: 1px solid #aeb8c4; }
+html[data-cam="1"] .panel-title { font-weight: 800; color: #ffffff; }
+html[data-cam="1"] .panel-subtitle { color: var(--text-muted); }
+html[data-cam="1"] .ck-btn { background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%); color: #ffffff; border: 1px solid var(--border-light); font-weight: 800; }
+html[data-cam="1"] .ck-btn:active, html[data-cam="1"] .ck-btn.pressed { background: var(--btn-active); }
+html[data-cam="1"] .ck-btn.lit { border-color: var(--phosphor-green-soft); color: var(--phosphor-green-soft); }
+html[data-cam="1"] .ck-btn.subsys-off { border-color: var(--btn-border, #aeb8c4); color: #ffffff; }
+html[data-cam="1"] .ck-btn.amber { border-color: var(--caution-amber); color: #ffda8f; }
+html[data-cam="1"] .ck-btn.danger { border-color: var(--warn-red); color: #ff9f9a; }
+html[data-cam="1"] .ck-btn .btn-sub { font-weight: 700; color: var(--text-muted); }
+html[data-cam="1"] .crt-display { background: var(--bg-recess); border: 2px solid #aeb8c4; color: var(--phosphor-green); }
+html[data-cam="1"] .crt-display.amber { color: var(--phosphor-amber); }
+html[data-cam="1"] .ufc-scratchpad { font-weight: 800; }
+html[data-cam="1"] .ufc-sp-cell { background: rgba(57, 255, 20, 0.04); }
+html[data-cam="1"] .ufc-opt-window { font-weight: 800; }
+html[data-cam="1"] .ufc-comm-box { background: var(--bg-panel); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .ufc-comm-display { font-weight: 800; }
+html[data-cam="1"] .dcs-cross { background: var(--bg-panel); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .dcs-center { font-weight: 800; color: var(--text-muted); border: 1px dashed var(--border-metal); }
+html[data-cam="1"] .radio-unit { background: var(--bg-panel); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .badge { font-weight: 800; background: #000000; color: var(--text-muted); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .badge.rx { background: rgba(34, 197, 94, 0.16); color: var(--safe-green); border-color: var(--safe-green); }
+html[data-cam="1"] .badge.tx { background: rgba(255, 59, 48, 0.2); color: var(--warn-red); border-color: var(--warn-red); }
+html[data-cam="1"] .badge.guard { background: rgba(255, 176, 0, 0.18); color: var(--phosphor-amber); border-color: var(--phosphor-amber); }
+html[data-cam="1"] .freq-label { color: var(--text-muted); }
+html[data-cam="1"] .freq-val { font-weight: 800; }
+html[data-cam="1"] .preset-select { background: var(--bg-recess); color: var(--phosphor-green-soft); border: 1px solid var(--border-light); }
+html[data-cam="1"] .volume-row { font-weight: 800; color: var(--text-muted); }
+html[data-cam="1"] .switch-card { background: var(--bg-panel); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .switch-card.guarded { border-color: #f47171; background: linear-gradient(180deg, #000000 0%, #000000 100%); }
+html[data-cam="1"] .switch-label { font-weight: 800; color: var(--text-muted); }
+html[data-cam="1"] .switch-state { font-weight: 800; background: var(--bg-recess); color: var(--text-main); }
+html[data-cam="1"] .switch-state.on { color: var(--phosphor-green-soft); }
+html[data-cam="1"] .switch-state.arm { color: var(--warn-red); }
+html[data-cam="1"] .switch-state.transit { color: var(--caution-amber); }
+html[data-cam="1"] .gear-led { background: #000000; border: 1px solid #aeb8c4; }
+html[data-cam="1"] .gear-led.down { background: var(--safe-green); }
+html[data-cam="1"] .gear-led.transit { background: var(--warn-red); }
+html[data-cam="1"] .annunciator-panel { background: var(--bg-panel); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .annun-lamp { border: 1px solid #aeb8c4; background: #000000; color: #ffffff; font-weight: 800; }
+html[data-cam="1"] .annun-lamp.lit-amber { background: #261900; border-color: var(--caution-amber); color: #ffde8f; }
+html[data-cam="1"] .annun-lamp.lit-red { background: #2b0808; border-color: var(--warn-red); color: #ffb3ae; }
+html[data-cam="1"] .statusbar { background: #000000; border-top: 1px solid var(--border-metal); color: var(--text-muted); }
+html[data-cam="1"] .aircraft-select { background: var(--bg-bezel); color: #ffffff; border: 1px solid var(--border-light); font-weight: 800; }
+html[data-cam="1"] .aircraft-select:focus { border-color: var(--phosphor-green-soft); }
+html[data-cam="1"] .auto-badge { background: var(--bg-bezel); color: var(--text-muted); border: 1px solid var(--border-metal); font-weight: 800; }
+html[data-cam="1"] .auto-badge.active { color: var(--accent-blue); border-color: rgba(107, 206, 250, 0.9); }
+html[data-cam="1"] .auto-badge.locked { color: var(--phosphor-green); border-color: var(--phosphor-green-soft); }
+html[data-cam="1"] .combat-strip { border-top: 1px solid var(--border-metal); }
+html[data-cam="1"] .alert-pill { font-weight: 800; background: #000000; color: #ffffff; border: 1px solid #aeb8c4; }
+html[data-cam="1"] .alert-pill.amber-on { background: rgba(255, 170, 0, 0.22); color: var(--caution-amber); border-color: var(--caution-amber); }
+html[data-cam="1"] .alert-pill.red-on { background: rgba(255, 59, 48, 0.24); color: var(--warn-red); border-color: var(--warn-red); }
+html[data-cam="1"] .alert-pill.green-on { background: rgba(34, 197, 94, 0.2); color: var(--phosphor-green); border-color: var(--safe-green); }
+html[data-cam="1"] .ac-card { background: #000000; border: 1px solid var(--border-metal); }
+html[data-cam="1"] .ac-card-title { font-weight: 800; color: var(--text-muted); }
+html[data-cam="1"] .pvi-idx { color: var(--phosphor-amber); font-weight: 800; }
+html[data-cam="1"] .warn-lamp.amber-lit { background: linear-gradient(180deg, #b45309 0%, #4e220a 100%); color: #ffffff; border-color: var(--caution-amber); }
+html[data-cam="1"] .ka-ap-btn.blue-lit { background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border-color: #7dd3fc; }
+html[data-cam="1"] .radio-sync-status { color: #97f7c3; }
+html[data-cam="1"] .profile-name { background: #000000; color: #ffffff; border: 1px solid var(--border-light); }
+html[data-cam="1"] .ck-indicator { border: 1px solid #aeb8c4; background: #000000; color: #ffffff; }
+html[data-cam="1"] .ck-indicator.amber { color: #ffd78f; border-color: #f4c371; background: #000000; }
+html[data-cam="1"] .fa18-dash-title { font-weight: 800; color: var(--text-muted); border-bottom: 1px solid var(--border-metal); }
+html[data-cam="1"] .mission-shell { background: linear-gradient(180deg, #000000 0%, var(--bg-panel) 100%); border: 1px solid var(--border-metal); color: var(--text-main); }
+html[data-cam="1"] .mission-header { border-bottom: 1px solid var(--border-metal); }
+html[data-cam="1"] .mission-ac-name { font-weight: 800; color: var(--text-main); }
+html[data-cam="1"] .mission-phase-pill { font-weight: 800; border: 1px solid var(--border-light); }
+html[data-cam="1"] .mission-phase-pill.phase-parked { background: rgba(255, 170, 0, 0.14); color: #ffda8f; border-color: var(--caution-amber); }
+html[data-cam="1"] .mission-phase-pill.phase-flying { background: rgba(74, 222, 128, 0.18); color: #b7ffca; border-color: var(--phosphor-green-soft); }
+html[data-cam="1"] .mission-source-pill { font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-metal); background: var(--bg-recess); }
+html[data-cam="1"] .mission-source-pill.is-live { color: var(--phosphor-green-soft); border-color: rgba(113, 244, 161, 0.9); }
+html[data-cam="1"] .mission-seg { border: 1px solid var(--border-metal); background: var(--bg-recess); }
+html[data-cam="1"] .mission-seg-btn { border: 0; background: transparent; color: var(--text-muted); font-weight: 800; }
+html[data-cam="1"] .mission-seg-btn.active { background: linear-gradient(180deg, #000000 0%, #000000 100%); color: var(--phosphor-green-soft); }
+html[data-cam="1"] .mission-demo-toggle { border: 1px solid var(--caution-amber); background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%); color: #ffda8f; font-weight: 800; }
+html[data-cam="1"] .mission-demo-toggle:active { background: var(--btn-active); }
+html[data-cam="1"] .cl-card { background: var(--bg-recess); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .cl-card-head { border-bottom: 1px solid var(--border-metal); background: var(--bg-bezel); }
+html[data-cam="1"] .cl-stage-title { font-weight: 800; color: var(--text-main); }
+html[data-cam="1"] .cl-progress-badge { font-weight: 800; color: var(--phosphor-green-soft); }
+html[data-cam="1"] .cl-reset-btn { border: 1px solid var(--border-light); background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%); color: var(--text-muted); font-weight: 800; }
+html[data-cam="1"] .cl-reset-btn:active { color: #ffffff; background: var(--btn-active); }
+html[data-cam="1"] .cl-row { border: 0; border-bottom: 1px solid #aeb8c4; border-left: 3px solid transparent; background: var(--bg-recess); color: var(--text-main); }
+html[data-cam="1"] .cl-row:last-child { border-bottom: 0; }
+html[data-cam="1"] .cl-check-badge { font-weight: 800; border: 1px solid var(--border-light); color: var(--text-muted); background: var(--bg-panel); }
+html[data-cam="1"] .cl-row-title { font-weight: 700; }
+html[data-cam="1"] .cl-row-hint { color: var(--text-muted); }
+html[data-cam="1"] .cl-row-action { font-weight: 800; color: var(--accent-blue); }
+html[data-cam="1"] .cl-row.is-done { background: rgba(34, 197, 94, 0.11); border-left-color: var(--safe-green); color: #97f7ba; }
+html[data-cam="1"] .cl-row.is-done .cl-check-badge { background: var(--safe-green); border-color: var(--phosphor-green-soft); color: #06170d; }
+html[data-cam="1"] .cl-row.is-done .cl-row-title { color: #97f7ba; }
+html[data-cam="1"] .cl-row.is-done .cl-row-hint { color: #97f7bb; }
+html[data-cam="1"] .cl-row.is-done .cl-row-action { color: var(--phosphor-green-soft); }
+html[data-cam="1"] .cl-row.is-active { background: linear-gradient(90deg, rgba(56, 189, 248, 0.24) 0%, rgba(74, 222, 128, 0.18) 100%); border-left-color: var(--accent-blue); color: #ffffff; }
+html[data-cam="1"] .cl-row.is-active .cl-check-badge { background: var(--accent-blue); border-color: var(--accent-blue); color: #07131d; }
+html[data-cam="1"] .cl-row.is-active .cl-row-title { font-weight: 800; color: #ffffff; }
+html[data-cam="1"] .cl-row.is-active .cl-row-hint { color: #ffffff; }
+html[data-cam="1"] .cl-row.is-active .cl-row-action { color: #91dafc; font-weight: 800; }
+html[data-cam="1"] .cl-tab-pill { border: 1px solid var(--border-metal); background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%); color: var(--text-muted); font-weight: 800; }
+html[data-cam="1"] .cl-tab-pill.active { background: linear-gradient(180deg, #000000 0%, #000000 100%); border-color: var(--phosphor-green-soft); color: #ffffff; }
+html[data-cam="1"] .map-nav-strip { border: 1px solid var(--border-metal); border-bottom: 0; background: var(--bg-bezel); }
+html[data-cam="1"] .map-nav-cell { border-right: 1px solid var(--border-metal); }
+html[data-cam="1"] .map-nav-cell:last-child { border-right: 0; }
+html[data-cam="1"] .map-nav-label { font-weight: 800; color: var(--text-muted); }
+html[data-cam="1"] .map-nav-main { font-weight: 800; color: var(--text-main); }
+html[data-cam="1"] .map-nav-turn { font-weight: 800; color: var(--phosphor-green-soft); }
+html[data-cam="1"] .map-canvas-wrap { border: 1px solid var(--border-metal); background: var(--bg-recess); }
+html[data-cam="1"] .map-wp-text { font-weight: 800; }
+html[data-cam="1"] .map-north-label { font-weight: 800; }
+html[data-cam="1"] .map-ctrl-btn { border: 1px solid var(--border-light); background: #000000; color: var(--text-main); font-weight: 800; }
+html[data-cam="1"] .map-ctrl-btn:active { background: var(--accent-blue); color: #07131d; }
+html[data-cam="1"] .map-empty-banner { background: #000000; border: 1px solid var(--border-light); color: var(--text-muted); }
+html[data-cam="1"] .qr-card { background: var(--bg-recess); border: 1px solid var(--border-metal); }
+html[data-cam="1"] .qr-title { font-weight: 800; color: var(--accent-blue); border-bottom: 1px solid var(--border-metal); }
+html[data-cam="1"] .qr-row { border-bottom: 1px solid #aeb8c4; }
+html[data-cam="1"] .qr-lbl { color: var(--text-main); }
+html[data-cam="1"] .qr-key { color: var(--phosphor-green-soft); font-weight: 800; }
+@media (max-width: 759px) {
+  html[data-cam="1"] .map-nav-cell { border-right: 0; border-bottom: 1px solid var(--border-metal); }
+  html[data-cam="1"] .map-nav-cell:last-child { border-bottom: 0; }
+}
+html[data-cam="1"] .map-nav-clickable:hover { background: rgba(255, 255, 255, 0.03); }
+html[data-cam="1"] .map-nav-clickable:active { background: rgba(56, 189, 248, 0.14); }
+html[data-cam="1"] .map-dest-badge { font-weight: 800; border: 1px solid var(--border-metal); color: var(--text-muted); background: var(--bg-recess); }
+html[data-cam="1"] .map-nav-cell.is-active-dest { background: rgba(74, 222, 128, 0.1); }
+html[data-cam="1"] .map-nav-cell.is-active-dest .map-dest-badge { background: rgba(74, 222, 128, 0.2); border-color: var(--phosphor-green-soft); color: #b7ffca; }
+html[data-cam="1"] #mp-home-card.is-active-dest { background: rgba(255, 170, 0, 0.12); }
+html[data-cam="1"] #mp-home-card.is-active-dest .map-dest-badge { background: rgba(255, 170, 0, 0.22); border-color: var(--caution-amber); color: #ffda8f; }
+html[data-cam="1"] .scale-pill { border: 1px solid var(--border-metal); background: var(--bg-recess); }
+html[data-cam="1"] .scale-btn { border: 0; background: transparent; color: var(--text-muted); font-weight: 800; }
+html[data-cam="1"] .scale-btn.active { background: linear-gradient(180deg, #000000 0%, #000000 100%); color: var(--phosphor-green-soft); }
+html[data-cam="1"] .dash-col-title, html[data-cam="1"] .fa18-dash-title { font-weight: 800; color: var(--text-muted); border-bottom: 1px solid var(--border-metal); }
+html[data-cam="1"] .compact-section-lbl { font-weight: 800; color: var(--text-muted); }
+@media (min-width: 1024px) and (orientation: landscape) {
+  html[data-cam="1"] .cockpit-checklist-dock { background: linear-gradient(180deg, #000000 0%, var(--bg-panel) 100%); border: 1px solid var(--border-metal); }
+}
+html[data-cam="1"] body.vr-mode { background: var(--vr-bg) !important; color: var(--vr-text) !important; }
+html[data-cam="1"] body.vr-mode .vr-kneeboard-root { background: var(--vr-bg); }
+html[data-cam="1"] .vr-shell { background: var(--vr-bg); color: var(--vr-text); }
+html[data-cam="1"] .vr-header { background: var(--vr-surface); border-bottom: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-ws-dot { background: var(--vr-amber); }
+html[data-cam="1"] .vr-ws-dot.connected { background: var(--vr-green); }
+html[data-cam="1"] .vr-ws-dot.disconnected { background: var(--vr-red); }
+html[data-cam="1"] .vr-ac-name { font-weight: 800; color: var(--vr-text); }
+html[data-cam="1"] .vr-phase-pill { font-weight: 800; border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-phase-pill.phase-parked { color: var(--vr-amber); border-color: var(--vr-amber); background: var(--vr-amber-bg); }
+html[data-cam="1"] .vr-phase-pill.phase-flying { color: var(--vr-green); border-color: var(--vr-green); background: rgba(34, 197, 94, 0.14); }
+html[data-cam="1"] .vr-mode-badge { font-weight: 800; color: var(--vr-text-dim); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-mode-badge.is-live { color: var(--vr-green); border-color: var(--vr-green); }
+html[data-cam="1"] .vr-comms-mini { background: var(--vr-bg); border: 1px solid var(--vr-border); font-weight: 800; }
+html[data-cam="1"] .vr-comm-tag { color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-comm-val { color: var(--vr-accent); }
+html[data-cam="1"] .vr-comm-sep { color: var(--vr-border); }
+html[data-cam="1"] .vr-view-seg { border: 1px solid var(--vr-border); background: var(--vr-bg); }
+html[data-cam="1"] .vr-seg-btn { background: transparent; color: var(--vr-text-dim); border: none; border-right: 1px solid var(--vr-border); font-weight: 800; }
+html[data-cam="1"] .vr-seg-btn:last-child { border-right: none; }
+html[data-cam="1"] .vr-seg-btn.active { background: var(--vr-accent); color: #000000; }
+html[data-cam="1"] .vr-pill-btn { background: var(--vr-bg); color: var(--vr-text); border: 1px solid var(--vr-border); font-weight: 800; }
+html[data-cam="1"] .vr-pill-btn.active { border-color: var(--vr-green); color: var(--vr-green); }
+html[data-cam="1"] .vr-demo-btn { border-color: var(--vr-amber); color: var(--vr-amber); }
+html[data-cam="1"] .vr-cl-card { background: var(--vr-bg); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-cl-head { background: var(--vr-surface); border-bottom: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-stage-title { font-weight: 800; color: var(--vr-text); }
+html[data-cam="1"] .vr-stage-progress { font-weight: 800; color: var(--vr-accent); }
+html[data-cam="1"] .vr-action-btn { background: var(--vr-surface-2); color: var(--vr-text); border: 1px solid var(--vr-border); font-weight: 800; }
+html[data-cam="1"] .vr-action-btn.active { border-color: var(--vr-amber); color: var(--vr-amber); }
+html[data-cam="1"] .vr-cl-row { background: var(--vr-surface); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-cl-row.is-active { background: var(--vr-surface-2); border: 2px solid var(--vr-border-hi); }
+html[data-cam="1"] .vr-cl-row.is-done { background: #000000; border-color: var(--vr-green-dim); }
+html[data-cam="1"] .vr-cl-badge { font-weight: 800; background: var(--vr-bg); border: 2px solid var(--vr-border); color: var(--vr-text); }
+html[data-cam="1"] .vr-cl-row.is-active .vr-cl-badge { background: var(--vr-accent); border-color: var(--vr-accent); color: #000000; }
+html[data-cam="1"] .vr-cl-row.is-done .vr-cl-badge { background: var(--vr-green-dim); border-color: var(--vr-green); color: var(--vr-green); }
+html[data-cam="1"] .vr-cl-title { font-weight: 800; color: var(--vr-text); }
+html[data-cam="1"] .vr-cl-row.is-done .vr-cl-title { color: var(--vr-green); }
+html[data-cam="1"] .vr-cl-hint { color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-cl-action { font-weight: 800; color: var(--vr-accent); background: var(--vr-bg); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-tab-pill { background: var(--vr-surface); color: var(--vr-text-dim); border: 1px solid var(--vr-border); font-weight: 800; }
+html[data-cam="1"] .vr-tab-pill.active { background: var(--vr-accent); border-color: var(--vr-accent); color: #000000; }
+html[data-cam="1"] .vr-nav-card { background: var(--vr-surface); border: 2px solid var(--vr-border); }
+html[data-cam="1"] .vr-nav-card.is-active-dest { border-color: var(--vr-accent); background: var(--vr-surface-2); }
+html[data-cam="1"] .vr-nav-card.vr-nav-home.is-active-dest { border-color: var(--vr-amber); background: var(--vr-amber-bg); }
+html[data-cam="1"] .vr-nav-label { font-weight: 800; color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-nav-card.is-active-dest .vr-nav-label { color: var(--vr-text); }
+html[data-cam="1"] .vr-dest-badge { font-weight: 800; border: 1px solid var(--vr-border); color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-nav-card.is-active-dest .vr-dest-badge { background: var(--vr-accent); border-color: var(--vr-accent); color: #000000; }
+html[data-cam="1"] .vr-nav-card.vr-nav-home.is-active-dest .vr-dest-badge { background: var(--vr-amber); border-color: var(--vr-amber); color: #000000; }
+html[data-cam="1"] .vr-nav-dist { font-weight: 800; color: var(--vr-text); }
+html[data-cam="1"] .vr-nav-turn { font-weight: 800; color: var(--vr-accent); }
+html[data-cam="1"] .vr-nav-card.vr-nav-home .vr-nav-turn { color: var(--vr-amber); }
+html[data-cam="1"] .vr-map-wrap { background: #000000; border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-map-svg { background: #000000; }
+html[data-cam="1"] .vr-map-ring-label, html[data-cam="1"] .vr-map-scale-text { font-weight: 800; }
+html[data-cam="1"] .vr-map-north { font-weight: 900; }
+html[data-cam="1"] .vr-wp-text { font-weight: 900; }
+html[data-cam="1"] .vr-map-controls { background: #000000; border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-map-wp-tag { font-weight: 800; color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-map-btn { border: 1px solid var(--vr-border); background: var(--vr-surface-2); color: var(--vr-text); font-weight: 800; }
+html[data-cam="1"] .vr-map-empty { background: #000000; color: var(--vr-text-dim); font-weight: 800; }
+html[data-cam="1"] .vr-qr-card { background: var(--vr-surface); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-qr-title { font-weight: 800; color: var(--vr-text); }
+html[data-cam="1"] .vr-qr-row { background: var(--vr-bg); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-qr-lbl { font-weight: 700; color: var(--vr-text); }
+html[data-cam="1"] .vr-qr-key { font-weight: 800; color: var(--vr-accent); }
+html[data-cam="1"] .vr-radios-toolbar { background: var(--vr-surface); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-radios-heading { font-weight: 800; }
+html[data-cam="1"] .vr-sync-status { color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-radio-card { background: var(--vr-surface); border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-radio-title { font-weight: 800; color: var(--vr-text); }
+html[data-cam="1"] .vr-radio-band { color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-radio-ch { font-weight: 800; color: var(--vr-accent); }
+html[data-cam="1"] .vr-rbadge { font-weight: 800; border: 1px solid var(--vr-border); color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-rbadge.is-rx { color: var(--vr-green); border-color: var(--vr-green); }
+html[data-cam="1"] .vr-rbadge.is-tx { color: var(--vr-amber); border-color: var(--vr-amber); }
+html[data-cam="1"] .vr-freq-box { background: #000000; border: 1px solid var(--vr-border); }
+html[data-cam="1"] .vr-freq-lbl { font-weight: 800; color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-freq-num { font-weight: 800; color: var(--vr-green); }
+html[data-cam="1"] .vr-freq-stby .vr-freq-num { color: var(--vr-amber); }
+html[data-cam="1"] .vr-swap-btn { background: var(--vr-surface-2); color: var(--vr-text); border: 1px solid var(--vr-border-hi); font-weight: 800; }
+html[data-cam="1"] .vr-step-btn { background: var(--vr-bg); color: var(--vr-text); border: 1px solid var(--vr-border); font-weight: 800; }
+html[data-cam="1"] .vr-preset-item { background: #000000; border: 1px solid var(--vr-border); color: var(--vr-text); }
+html[data-cam="1"] .vr-preset-item.is-selected { border-color: var(--vr-accent); background: var(--vr-surface-2); }
+html[data-cam="1"] .vr-pr-ch { font-weight: 800; color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-preset-item.is-selected .vr-pr-ch { color: var(--vr-accent); }
+html[data-cam="1"] .vr-pr-freq { font-weight: 800; color: var(--vr-green); }
+html[data-cam="1"] .vr-pr-lbl { font-weight: 700; }
+html[data-cam="1"] .vr-footer { background: var(--vr-surface); border-top: 1px solid var(--vr-border); color: var(--vr-text-dim); }
+html[data-cam="1"] .vr-mode-badge.is-waiting { color: #fddf91; border-color: #fcd369; }
+html[data-cam="1"] #vr-sec-map.rtb-locked .vr-nav-home .vr-dest-badge { font-weight: 800; }
+
+html[data-cam="1"],
+html[data-cam="1"] body,
+html[data-cam="1"] body .panel-stage,
+html[data-cam="1"] body .topbar,
+html[data-cam="1"] body .statusbar,
+html[data-cam="1"] body .cockpit-panel,
+html[data-cam="1"] body .cockpit-left-col,
+html[data-cam="1"] body .cockpit-aircraft-slot,
+html[data-cam="1"] body .cockpit-mission-slot,
+html[data-cam="1"] body .aircraft-view,
+html[data-cam="1"] body .vr-kneeboard-root,
+html[data-cam="1"] body .vr-shell,
+html[data-cam="1"] body .vr-main,
+html[data-cam="1"] body .vr-section {
+  background: #000000 !important;
+}
+
+html[data-cam="1"],
+html[data-cam="1"] *,
+html[data-cam="1"] *::before,
+html[data-cam="1"] *::after {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-cam="1"] body button:not(.scale-btn),
+html[data-cam="1"] body select,
+html[data-cam="1"] body .scale-pill,
+html[data-cam="1"] body .bezel-frame,
+html[data-cam="1"] body .radio-unit,
+html[data-cam="1"] body .switch-card,
+html[data-cam="1"] body .annunciator-panel,
+html[data-cam="1"] body .mission-shell,
+html[data-cam="1"] body .cockpit-checklist-dock,
+html[data-cam="1"] body .cl-card {
+  border-color: #c5ced8;
+}
+html[data-cam="1"] body button:is(.active, .is-active, .is-selected, .lit, .on, .is-on, .pressed),
+html[data-cam="1"] body #cam-toggle.active {
+  outline: 2px solid #7dff9b;
+  outline-offset: -2px;
+  border-color: #7dff9b !important;
+}
+html[data-cam="1"] body button:is(.amber, .amber-on, .mode-demo) {
+  outline-color: #ffd166;
+  border-color: #ffd166 !important;
+}
+html[data-cam="1"] body button:is(.danger, .red-on) {
+  outline-color: #ff8a80;
+  border-color: #ff8a80 !important;
+}
+html[data-cam="1"] body button:focus-visible,
+html[data-cam="1"] body select:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+html[data-cam="1"] body .topbar button:is(.active, .lit) {
+  background: #064d29;
+  color: #ffffff;
+}
+html[data-cam="1"] body .ck-btn.subsys-off { opacity: 0.9; }
+
+/* ==========================================================================
+   v0.4.3: Transparent overlay for MyRig XR WebView2
+   ========================================================================== */
+html[data-transparent-bg="1"],
+html[data-transparent-bg="1"] body,
+html[data-transparent-bg="1"] body.vr-mode,
+html[data-transparent-bg="1"] .panel-stage,
+html[data-transparent-bg="1"] .cockpit-panel,
+html[data-transparent-bg="1"] .cockpit-left-col,
+html[data-transparent-bg="1"] .cockpit-aircraft-slot,
+html[data-transparent-bg="1"] .aircraft-view,
+html[data-transparent-bg="1"] .cockpit-mission-slot,
+html[data-transparent-bg="1"] .radios-panel-root,
+html[data-transparent-bg="1"] .switches-panel-root,
+html[data-transparent-bg="1"] .vr-kneeboard-root,
+html[data-transparent-bg="1"] .vr-shell,
+html[data-transparent-bg="1"] .vr-main,
+html[data-transparent-bg="1"] .vr-section {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-transparent-bg="1"][data-cam="1"] body,
+html[data-transparent-bg="1"][data-cam="1"] body :is(.panel-stage, .cockpit-panel, .cockpit-left-col, .cockpit-aircraft-slot, .aircraft-view, .cockpit-mission-slot, .radios-panel-root, .switches-panel-root, .vr-kneeboard-root, .vr-shell, .vr-main, .vr-section),
+html[data-transparent-bg="1"][data-cam="1"] {
+  background: transparent !important;
+}
+
+html[data-transparent-bg="1"] body :is(
+  .topbar, .statusbar, .bezel-frame, .radio-unit, .switch-card,
+  .annunciator-panel, .mission-shell, .cockpit-checklist-dock,
+  .vr-header, .vr-footer, .vr-cl-card, .vr-nav-card, .vr-radio-card,
+  .vr-qr-card, .vr-radios-toolbar, .vr-map-wrap, .vr-view-seg
+) {
+  background: rgba(0, 0, 0, 0.94) !important;
+  border: 1px solid #aeb8c4;
+}
+html[data-transparent-bg="1"] body :is(.vr-header, .vr-stage-tabs) {
+  background: rgba(0, 0, 0, 0.94) !important;
+}
+html[data-transparent-bg="1"] body .vr-shell {
+  gap: 6px;
+}
+html[data-transparent-bg="1"] body :is(button, select) {
+  border-color: #aeb8c4;
+}
+html[data-transparent-bg="1"] body :is(button.active, button.is-active, button.lit, button.is-selected, button.on) {
+  border-color: #7dff9b;
+}
+html[data-transparent-bg="1"] body.vr-mode[data-vr-theme="nvg"] {
+  --vr-border: #55d982;
+}
+
+/* Subtle support link */
+html body a.coffee-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #c9ced6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+html body a.coffee-link svg {
+  display: block;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: #f0c430;
+}
+html body a.coffee-link:hover,
+html body a.coffee-link:focus-visible {
+  color: #ffffff;
+}
+html body a.coffee-link:hover svg,
+html body a.coffee-link:focus-visible svg {
+  color: #ffd95a;
+}
+html body a.coffee-link:focus-visible {
+  outline: 1px solid #f0c430;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+html body .cl-stage-tabs {
+  align-items: center;
+}
+
+html body .cl-stage-tabs > a.coffee-link {
+  margin-left: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 739px) {
+  html body .cl-stage-tabs > a.coffee-link {
+    min-height: 24px;
+    font-size: 11px;
+  }
+}
+
+/* The VR status bar remains hidden. */
+html[data-cam="1"] body a.coffee-link,
+html[data-transparent-bg="1"] body a.coffee-link,
+html[data-vr="1"] body a.coffee-link,
+html body.vr-mode a.coffee-link {
+  display: none !important;
+}

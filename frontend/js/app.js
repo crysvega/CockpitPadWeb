@@ -12,7 +12,7 @@ import { createFC3Panel } from "./panels/fc3.js";
 import { createGenericCockpitPanel } from "./panels/generic_cockpit.js";
 import { createRadiosPanel } from "./panels/radios.js";
 import { createGenericSwitchesPanel } from "./panels/generic_switches.js";
-import { createMissionPanel } from "./panels/mission_panel.js";
+import { createMissionPanel } from "./panels/mission_panel.js?v=0.4.3-coffee2";
 import { createVRKneeboard } from "./panels/vr_kneeboard.js";
 
 const STORAGE_AIRCRAFT = "cockpitpad_selected_aircraft";

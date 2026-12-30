@@ -9,7 +9,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#12161c" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="/css/styles.css?v=0.4.2" />
+  <link rel="stylesheet" href="/css/styles.css?v=0.4.3-coffee2" />
+  <link rel="icon" href="data:," />
+  <script src="/js/display_modes.js?v=0.4.3-coffee1"></script>
   <title>CockpitPad Web — DCS Touch Cockpit</title>
 </head>
 <body>
@@ -63,6 +65,7 @@
       </div>
 
       <button id="sound-toggle" class="icon-btn active" title="Toggle Tactile Click Sound">SFX</button>
+      <button id="cam-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="High-contrast webcam mode" title="Enable high-contrast webcam mode">CAM</button>
       <button id="fullscreen-btn" class="icon-btn" title="Toggle Fullscreen">FULL</button>
     </div>
   </header>
@@ -97,6 +100,10 @@
     <span id="status-clients">CLIENTS: 1</span>
   </footer>
 
-  <script type="module" src="/js/app.js?v=0.4.2"></script>
+  <template id="coffee-link-template">
+    <a id="coffee-link" class="coffee-link" href="https://buymeacoffee.com/CrysVega" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v2M11 2v2"/></svg><span>Buy me a coffee</span></a>
+  </template>
+
+  <script type="module" src="/js/app.js?v=0.4.3-coffee2"></script>
 </body>
 </html>

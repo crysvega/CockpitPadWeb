@@ -1,6 +1,6 @@
 # CockpitPad Web — VR Kneeboard Mode (OpenKneeboard)
 
-CockpitPad Web **v0.4.2** includes a dedicated **VR Kneeboard Mode (`/?vr=1`)** designed for **OpenKneeboard** (OpenXR / SteamVR) and high-contrast **micro-OLED VR headsets** (such as the Pimax Dream Air SE, Bigscreen Beyond, or Quest / Varjo headsets).
+CockpitPad Web **v0.4.3** includes a dedicated **VR Kneeboard Mode (`/?vr=1`)** designed for **OpenKneeboard** (OpenXR / SteamVR) and high-contrast **micro-OLED VR headsets** (such as the Pimax Dream Air SE, Bigscreen Beyond, or Quest / Varjo headsets).
 
 **Recommended setup: add `http://127.0.0.1:8080/?vr=1` as an OpenKneeboard _Web Dashboard_ tab.** No extra browser window is needed, and on OpenKneeboard v1.9+ the kneeboard's **Next Page / Previous Page** bindings switch between **Auto → Checklist → Moving Map (Route) → RTB / Way Home → Radios** without a mouse.
 

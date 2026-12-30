@@ -24,3 +24,6 @@ logs/
 *.key
 /data/
 *.pyo
+
+# Local version backups
+backups/
