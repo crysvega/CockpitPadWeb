@@ -21,7 +21,7 @@ CockpitPad Web Server (Python 3.12 + FastAPI + Uvicorn)
    │  ◄── UDP Commands 127.0.0.1:7778 (CONTROL_ID VALUE\n)
    │  ◄── WebSockets /ws (real-time multi-client state sync)
    ▼
-Touch Web App (iPad / iPhone / HONOR Magic V3 / Desktop Browser)
+Touch Web App (iPad / iPhone / Desktop Browser)
 ```
 
 ## MVP Panels Included
