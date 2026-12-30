@@ -72,7 +72,7 @@ Optional CLI flags:
 .venv\Scripts\python.exe run.py --host 0.0.0.0 --port 8080 --mode demo
 ```
 
-### Connect from iPad, iPhone, or HONOR Magic V3
+### Connect from iPad, iPhone
 
 1. Make sure your tablet/phone is on the same local Wi-Fi network as your PC.
 2. Open the **LAN URL** printed in the terminal (for example `http://<PC_LAN_IP>:8080`).
