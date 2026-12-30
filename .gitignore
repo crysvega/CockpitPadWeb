@@ -27,3 +27,6 @@ logs/
 
 # Local version backups
 backups/
+
+# Release artifacts
+release/

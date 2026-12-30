@@ -4,8 +4,61 @@ from __future__ import annotations
 
 import os
 import socket
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+
+def is_frozen() -> bool:
+    """True when running inside a PyInstaller (or similar) frozen executable."""
+    return bool(getattr(sys, "frozen", False))
+
+
+def get_bundle_root() -> Path:
+    """Directory that holds the read-only bundled assets (frontend/, profiles/, scripts/).
+
+    Source checkout: the repository root. Frozen one-file executable: the temporary
+    extraction directory exposed by PyInstaller as ``sys._MEIPASS``.
+    """
+    if is_frozen():
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            return Path(meipass).resolve()
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
+
+
+def _is_writable_dir(path: Path) -> bool:
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        probe = path / ".write_test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def get_user_data_dir(bundle_root: Path | None = None) -> Path:
+    """Directory for writable runtime files (saved radio preset profiles).
+
+    Source checkout: `<repo>/data`. Frozen executable: `data/` next to the .exe,
+    falling back to `%LOCALAPPDATA%\\CockpitPadWeb` (or `~/.cockpitpadweb`) when the
+    executable folder is not writable.
+    """
+    root = bundle_root if bundle_root is not None else get_bundle_root()
+    if not is_frozen():
+        return root / "data"
+
+    exe_dir = Path(sys.executable).resolve().parent
+    candidate = exe_dir / "data"
+    if _is_writable_dir(candidate):
+        return candidate
+
+    local_appdata = os.environ.get("LOCALAPPDATA")
+    if local_appdata:
+        return Path(local_appdata) / "CockpitPadWeb"
+    return Path.home() / ".cockpitpadweb"
 
 
 @dataclass
@@ -19,7 +72,11 @@ class Settings:
     dcs_cmd_port: int = 7778
     flight_export_host: str = "127.0.0.1"
     flight_export_port: int = 5012
-    project_root: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent)
+    project_root: Path = field(default_factory=get_bundle_root)
+    # Optional override for writable runtime data. When None it is derived from
+    # project_root (tests that point project_root at tmp_path keep working) or,
+    # in a frozen build using the default bundle root, from get_user_data_dir().
+    data_dir: Path | None = None
 
     @property
     def frontend_dir(self) -> Path:
@@ -28,6 +85,22 @@ class Settings:
     @property
     def profiles_dir(self) -> Path:
         return self.project_root / "profiles"
+
+    @property
+    def scripts_dir(self) -> Path:
+        return self.project_root / "scripts"
+
+    @property
+    def writable_data_dir(self) -> Path:
+        if self.data_dir is not None:
+            return Path(self.data_dir)
+        if is_frozen() and Path(self.project_root) == get_bundle_root():
+            return get_user_data_dir()
+        return Path(self.project_root) / "data"
+
+    @property
+    def radio_presets_path(self) -> Path:
+        return self.writable_data_dir / "radio_presets.json"
 
 
 def get_lan_ipv4_addresses() -> list[str]:

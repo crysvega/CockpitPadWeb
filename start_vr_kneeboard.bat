@@ -10,12 +10,14 @@ set "VR_PROFILE=%TEMP%\CockpitPadVRProfile"
 powershell -NoProfile -Command "try { $r = Invoke-WebRequest -UseBasicParsing -Uri '%STATUS_URL%' -TimeoutSec 2; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }"
 if errorlevel 1 (
     echo [CockpitPad VR] Server not running on port 8080. Starting CockpitPad Web in Live mode...
-    if exist ".venv\Scripts\pythonw.exe" (
+    if exist "CockpitPadWeb.exe" (
+        start "CockpitPad Web Server" /MIN "CockpitPadWeb.exe" --mode live
+    ) else if exist ".venv\Scripts\pythonw.exe" (
         start "" /B ".venv\Scripts\pythonw.exe" run.py --mode live
     ) else if exist ".venv\Scripts\python.exe" (
         start "CockpitPad Web Server" /MIN ".venv\Scripts\python.exe" run.py --mode live
     ) else (
-        echo [CockpitPad VR] .venv not found. Running start_cockpitpad.bat first...
+        echo [CockpitPad VR] No CockpitPadWeb.exe or .venv found. Running start_cockpitpad.bat first...
         start "CockpitPad Web Server" /MIN cmd /c "start_cockpitpad.bat --mode live"
     )
 

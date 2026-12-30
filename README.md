@@ -2,7 +2,7 @@
 
 **CockpitPad Web** is a free, open-source local touch cockpit server for **DCS World** powered by **DCS-BIOS**, FastAPI, and WebSockets. Open it directly in Safari or Chrome on an **iPad**, **iPhone**, or **HONOR Magic V3** over your local Wi-Fi — no tablet app installation required.
 
-## Features in v0.4.3
+## Features in v0.4.4
 
 - **11 DCS aircraft profiles** — 10 aircraft/module groups plus a Generic fallback, with live automatic aircraft detection.
 - **DCS-BIOS Live & Demo modes** — View and control a live DCS World cockpit through DCS-BIOS, or use the built-in Demo mode offline. The server automatically switches to Live when real DCS telemetry arrives.
@@ -34,6 +34,28 @@ Touch Web App (iPad / iPhone / HONOR Magic V3 / Desktop Browser)
 ## Built-in Interactive Demo Simulator
 
 CockpitPad Web starts in **LIVE** mode by default (v0.4.2) and switches from Demo to Live automatically when DCS telemetry arrives. Start with `--mode demo` to use the built-in demo simulator and test every button, display, radio, and switch on your tablet or phone even when DCS World is closed. Tap the **DEMO SIM / LIVE DCS-BIOS** pill in the top bar at any time to switch modes.
+
+## Installation
+
+### Option 1: Standalone Windows Release (No Python Required)
+
+1. Download **`CockpitPadWeb-v0.4.4-Windows.zip`** from the [latest GitHub Release](https://github.com/crysvega/CockpitPadWeb/releases/latest).
+2. Extract the ZIP to a folder of your choice.
+3. Double-click **`CockpitPadWeb.exe`**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
+4. *(Recommended)* Double-click **`setup_dcs_and_firewall.bat`** to install the DCS export script, check DCS-BIOS, allow TCP port `8080` through Windows Firewall, and optionally create a Desktop shortcut.
+
+See `README.txt` inside the ZIP for the full Quick Start.
+
+### Option 2: From Source (`install_cockpitpad.bat`)
+
+1. Download or clone this repository.
+2. Double-click **`install_cockpitpad.bat`**. The setup wizard:
+   - Finds Python 3.10 or newer (`py -3.12`, `py -3.13`, `py -3.11`, `py -3.10`, or `python`), or offers to install Python 3.12 with `winget`.
+   - Creates the `.venv` virtual environment and installs `requirements.txt`.
+   - Copies `scripts\CockpitPadExport.lua` into `Saved Games\DCS\Scripts` (and `DCS.openbeta`) and adds it to `Export.lua`, creating a timestamped `.bak` backup first. Running setup again never duplicates the entry.
+   - Checks whether DCS-BIOS is installed and explains how to get it if it is missing (Demo mode works without it).
+   - Offers to add a Windows Firewall rule for inbound TCP `8080` and a Desktop shortcut.
+3. Double-click **`start_cockpitpad.bat`** to start the server.
 
 ## Quick Start (Windows)
 
@@ -78,6 +100,17 @@ New-NetFirewallRule -DisplayName "CockpitPad Web (TCP 8080)" -Direction Inbound 
 ```powershell
 .venv\Scripts\python.exe -m pytest -v
 ```
+
+## Building the Standalone Executable
+
+On Windows, after running `install_cockpitpad.bat`:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build_windows_exe.ps1
+```
+
+This produces `dist\CockpitPadWeb.exe` (PyInstaller one-file build with `frontend/`, `profiles/`, and `scripts/CockpitPadExport.lua` bundled). `build/`, `dist/`, and `release/` are ignored by Git.
 
 ## License
 

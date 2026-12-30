@@ -81,7 +81,7 @@ class CockpitPadHub:
         self._radio_tune_tasks: dict[str, asyncio.Task[None]] = {}
         self.ufc_press_s: float = 0.07
         self.ufc_gap_s: float = 0.08
-        self.preset_store = PresetProfileStore(settings.project_root / "data" / "radio_presets.json")
+        self.preset_store = PresetProfileStore(settings.radio_presets_path)
         self._preset_defaults = {
             "comm1": default_presets(UHF_PRESETS),
             "comm2": default_presets(VHF_PRESETS),
@@ -453,7 +453,7 @@ class CockpitPadHub:
         detected_raw = self.udp.active_aircraft
         return {
             "app": "CockpitPad Web",
-            "version": "0.4.3",
+            "version": "0.4.4",
             "mode": self.mode,
             "connected_clients": len(self.clients),
             "lan_urls": [f"http://{ip}:{self.settings.port}" for ip in lan_ips],
@@ -1229,7 +1229,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         finally:
             await hub.stop()
 
-    app = FastAPI(title="CockpitPad Web", version="0.4.3", lifespan=lifespan)
+    app = FastAPI(title="CockpitPad Web", version="0.4.4", lifespan=lifespan)
     app.state.hub = hub
 
 
